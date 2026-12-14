@@ -1,8 +1,17 @@
 <?php
 // part of orsee. see orsee.org
 
-class orsee_session_handler implements SessionHandlerInterface
+class orsee_session_handler implements SessionHandlerInterface, SessionUpdateTimestampHandlerInterface
 {
+    // validateId() lets session.use_strict_mode reject unknown (e.g. attacker-chosen) session ids
+    public function validateId(string $aKey): bool {
+        return orsee_session_exists($aKey);
+    }
+
+    public function updateTimestamp(string $aKey, string $aVal): bool {
+        return orsee_session_write($aKey,$aVal);
+    }
+
     public function open(string $aSavaPath, string $aSessionName): bool {
         return orsee_session_open($aSavaPath,$aSessionName);
     }
@@ -44,6 +53,17 @@ function orsee_session_register_handler() {
     session_set_save_handler(new orsee_session_handler(), true);
 }
 
+/** Only a hash of the session id is stored: a leaked or_http_sessions table cannot be replayed as cookies. */
+function orsee_session_key($aKey) {
+    return hash('sha256',(string)$aKey);
+}
+
+function orsee_session_exists($aKey) {
+    $query="SELECT 1 FROM ".table('http_sessions')." WHERE SessionID=:aKey";
+    $line=orsee_query($query,array(':aKey'=>orsee_session_key($aKey)));
+    return (bool)$line;
+}
+
 function orsee_session_open($aSavaPath, $aSessionName) {
     return true;
 }
@@ -55,7 +75,7 @@ function orsee_session_close() {
 function orsee_session_read($aKey) {
     global $settings;
     $query = "SELECT DataValue, UNIX_TIMESTAMP(LastUpdated) as LastUpdatedTs FROM ".table('http_sessions')." WHERE SessionID=:aKey";
-    $pars=array(':aKey'=>$aKey);
+    $pars=array(':aKey'=>orsee_session_key($aKey));
     $result = or_query($query,$pars);
     if (pdo_num_rows($result) == 1) {
         $r = pdo_fetch_assoc($result);
@@ -80,7 +100,7 @@ function orsee_session_read($aKey) {
 
 function orsee_session_write($aKey, $aVal) {
     site__database_config();
-    $pars=array(':aKey'=>$aKey, ':aVal'=>$aVal);
+    $pars=array(':aKey'=>orsee_session_key($aKey), ':aVal'=>$aVal);
     $query = "UPDATE ".table('http_sessions')." SET DataValue = :aVal, LastUpdated = NOW() WHERE SessionID = :aKey";
     or_query($query,$pars);
     return true;
@@ -88,7 +108,7 @@ function orsee_session_write($aKey, $aVal) {
 
 function orsee_session_destroy($aKey) {
     site__database_config();
-    $pars=array(':aKey'=>$aKey);
+    $pars=array(':aKey'=>orsee_session_key($aKey));
     $query = "DELETE FROM ".table('http_sessions')." WHERE SessionID = :aKey";
     or_query($query,$pars);
     return true;
