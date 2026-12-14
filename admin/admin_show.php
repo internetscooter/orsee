@@ -106,14 +106,14 @@ if ($proceed) {
         }
 
         echo '<div class="'.$row_class.'">';
-        echo '<div class="orsee-table-cell" data-label="'.lang('firstname').'">'.$admin['fname'].'</div>';
-        echo '<div class="orsee-table-cell" data-label="'.lang('lastname').'">'.$admin['lname'].'</div>';
-        echo '<div class="orsee-table-cell" data-label="'.lang('username').'">'.$admin['adminname'].'</div>';
+        echo '<div class="orsee-table-cell" data-label="'.lang('firstname').'">'.esc_html($admin['fname']).'</div>';
+        echo '<div class="orsee-table-cell" data-label="'.lang('lastname').'">'.esc_html($admin['lname']).'</div>';
+        echo '<div class="orsee-table-cell" data-label="'.lang('username').'">'.esc_html($admin['adminname']).'</div>';
         echo '<div class="orsee-table-cell" data-label="'.lang('type').'">';
         if ($can_edit) {
             echo admin__select_admin_type('admin_type['.$admin['admin_id'].']',$admin['admin_type']);
         } else {
-            echo $admin['admin_type'];
+            echo esc_html($admin['admin_type']);
         }
         echo '</div>';
 

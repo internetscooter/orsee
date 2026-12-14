@@ -535,7 +535,7 @@ function email__show_email($email,$open_reply=false,$open_note=false) {
         }
         echo '<div class="orsee-form-shell" style="width: 100%; max-width: 100%;">';
         echo '<div class="field has-text-right"><button type="button" id="close_note" class="button orsee-btn"><i class="fa fa-times-circle-o fa-lg"></i></button></div>';
-        echo '<div class="field"><div class="control">'.icon('file-text-o','','',' color: var(--color-body-text);','internal note').' '.lang('email_internal_note_by').' '.$expadmindata['fname'].' '.$expadmindata['lname'].'</div></div>';
+        echo '<div class="field"><div class="control">'.icon('file-text-o','','',' color: var(--color-body-text);','internal note').' '.lang('email_internal_note_by').' '.esc_html($expadmindata['fname'].' '.$expadmindata['lname']).'</div></div>';
         echo '<div class="field"><div class="control"><textarea class="textarea is-primary orsee-input orsee-textarea" name="note_body" wrap="virtual" rows="17">'.email__h($body).'</textarea></div></div>';
         echo '<div class="field has-text-centered"><button type="submit" class="button orsee-btn" name="addnote" value="1">'.lang('add').'</button></div>';
         echo '</div></form></div>';

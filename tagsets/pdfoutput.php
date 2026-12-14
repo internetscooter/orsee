@@ -236,7 +236,7 @@ function pdfoutput__make_pdf_calendar($displayfrom=0,$wholeyear=false,$admin=fal
                             $las2[$i3].="\n";
 
                             if ($admin) {
-                                $las2[$i3].=experiment__list_experimenters($item['experimenters'],false,true)."\n";
+                                $las2[$i3].=html_entity_decode(experiment__list_experimenters($item['experimenters'],false,true),ENT_QUOTES,'UTF-8')."\n";
                             }
                             if ($item['type'] == "experiment_session") {
                                 if ($admin) {

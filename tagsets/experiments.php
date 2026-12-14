@@ -297,12 +297,12 @@ function experiment__list_experimenters($namelist,$showlinks=true,$realnames=fal
                 //if ($showlinks) $item.='<A  class="small" HREF="mailto:'.$experimenters[$admin]['email'].'">';
                 if ($realnames) {
                     if ($reverse_names) {
-                        $item.=$experimenters[$admin]['lname'].', '.$experimenters[$admin]['fname'];
+                        $item.=esc_html($experimenters[$admin]['lname'].', '.$experimenters[$admin]['fname']);
                     } else {
-                        $item.=$experimenters[$admin]['fname'].' '.$experimenters[$admin]['lname'];
+                        $item.=esc_html($experimenters[$admin]['fname'].' '.$experimenters[$admin]['lname']);
                     }
                 } else {
-                    $item.=$experimenters[$admin]['adminname'];
+                    $item.=esc_html($experimenters[$admin]['adminname']);
                 }
                 //if ($showlinks) $item.='</A>';
             } else {
@@ -312,7 +312,7 @@ function experiment__list_experimenters($namelist,$showlinks=true,$realnames=fal
         }
         $string='';
         if ($showlinks && count($emails)>0) {
-            $string.='<A HREF="mailto:'.implode(",",$emails).'">';
+            $string.='<A HREF="mailto:'.esc_html(implode(",",$emails)).'">';
         }
         natsort($list);
         $string.=implode(", ",$list);
@@ -689,10 +689,10 @@ function experiment__experimenters_select_field($postvarname,$selected,$multi=tr
         } $out.= '>-</OPTION>
                 ';
         foreach ($mylist as $k=>$v) {
-            $out.= '<OPTION value="'.$k.'"';
+            $out.= '<OPTION value="'.esc_html($k).'"';
             if ($selected==$k) {
                 $out.= ' SELECTED';
-            } $out.= '>'.$v.'</OPTION>
+            } $out.= '>'.esc_html($v).'</OPTION>
                 ';
         }
         $out.= '</SELECT></span>
@@ -722,10 +722,10 @@ function experiment__experiment_class_select_field($postvarname,$selected,$multi
         } $out.= '>-</OPTION>
                 ';
         foreach ($mylist as $k=>$v) {
-            $out.= '<OPTION value="'.$k.'"';
+            $out.= '<OPTION value="'.esc_html($k).'"';
             if ($selected==$k) {
                 $out.= ' SELECTED';
-            } $out.= '>'.$v.'</OPTION>
+            } $out.= '>'.esc_html($v).'</OPTION>
                 ';
         }
         $out.= '</SELECT>
@@ -1036,7 +1036,7 @@ function experiment__other_experiments_select_field($postvarname,$type="assigned
         if ($e['experiment_id']!=$experiment_id &&
              ($type=='all' || ($type=='assigned' && $e['assigned']=='y') || ($type=='participated' && $e['participated']=='y'))
         ) {
-            $ename=$e['experiment_name'];
+            $ename=esc_html($e['experiment_name']);   // label is HTML (experimenter list is escaped)
             if ($e['time'] || $e['experimenter']) {
                 $ename.=' (';
             }
@@ -1069,7 +1069,7 @@ function experiment__other_experiments_select_field($postvarname,$type="assigned
         } $out.= '>-</OPTION>
                 ';
         foreach ($mylist as $k=>$v) {
-            $out.= '<OPTION value="'.$k.'"';
+            $out.= '<OPTION value="'.esc_html($k).'"';
             if ($selected==$k) {
                 $out.= ' SELECTED';
             } $out.= '>'.$v.'</OPTION>

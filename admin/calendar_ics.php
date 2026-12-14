@@ -91,7 +91,7 @@ if ($continue) {
     foreach ($results as $day) {
         foreach ($day as $item) {
             $description='';
-            $description.=experiment__list_experimenters($item['experimenters'],false,true).'\n';
+            $description.=html_entity_decode(experiment__list_experimenters($item['experimenters'],false,true),ENT_QUOTES,'UTF-8').'\n';
             if ($item['type'] == "location_reserved") {
                 if (check_allow('events_edit')) {
                     $item['title_link']=$item['edit_link'];
