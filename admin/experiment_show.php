@@ -361,7 +361,7 @@ if ($proceed) {
                         echo '<div class="orsee-permanent-query-text">'.$pseudo_query_display.'</div>';
                         echo '<div class="orsee-permanent-query-action">';
                         if (check_allow('experiment_assign_query_permanent_deactivate')) {
-                            echo button_link(thisdoc().'?experiment_id='.$experiment_id.'&permanent_deactivate=true&csrf_token='.urlencode(csrf__get_token()), lang('deactivate_permanent_query'),'toggle-off');
+                            echo button_post(thisdoc().'?experiment_id='.$experiment_id.'&permanent_deactivate=true', lang('deactivate_permanent_query'),'toggle-off');
                         }
                         echo '</div></div>';
                     }

@@ -140,7 +140,7 @@ if ($proceed) {
 
     if ($lang_id && check_allow('lang_symbol_delete')) {
         echo '<div class="orsee-options-actions-center">'.
-            button_link_delete('lang_symbol_delete.php?lang_id='.urlencode($lang_id).'&csrf_token='.urlencode(csrf__get_token()),
+            button_link_delete('lang_symbol_delete.php?lang_id='.urlencode($lang_id),
                 lang('delete')).'</div>';
     }
     echo '<div class="orsee-options-actions">'.button_back('lang_main.php').'</div>

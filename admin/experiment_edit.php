@@ -434,7 +434,7 @@ if ($proceed) {
 
     if (isset($_REQUEST['experiment_id']) && $_REQUEST['experiment_id'] && check_allow('experiment_delete')) {
         echo '      <div class="orsee-form-actions orsee-options-actions-center">'.
-                    button_link('experiment_delete.php?experiment_id='.$edit['experiment_id'].'&csrf_token='.urlencode(csrf__get_token()),lang('delete'),'trash-o','','',' orsee-btn--delete')
+                    button_link('experiment_delete.php?experiment_id='.$edit['experiment_id'],lang('delete'),'trash-o','','',' orsee-btn--delete')
                     .'</div>';
     }
 

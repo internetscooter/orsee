@@ -347,13 +347,11 @@ function csrf__field($name='csrf_token') {
 }
 
 function csrf__validate_request($name='csrf_token') {
+    // only from the POST body: tokens in URLs leak into logs, history and Referer headers,
+    // and state changes must not be triggered by GET
     $submitted=null;
-    if (isset($_POST[$name])) {
+    if ($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST[$name])) {
         $submitted=$_POST[$name];
-    } elseif (isset($_GET[$name])) {
-        $submitted=$_GET[$name];
-    } elseif (isset($_REQUEST[$name])) {
-        $submitted=$_REQUEST[$name];
     }
     if (!is_string($submitted) || $submitted==='') {
         return false;

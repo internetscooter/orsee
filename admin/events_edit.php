@@ -230,7 +230,7 @@ if ($proceed) {
 
     if ($event_id && check_allow('events_delete')) {
         echo '  <div class="orsee-form-actions has-text-right">'.
-                    button_link_delete('events_delete.php?event_id='.$edit['event_id'].'&csrf_token='.urlencode(csrf__get_token()),lang('delete')).
+                    button_link_delete('events_delete.php?event_id='.$edit['event_id'],lang('delete')).
                 '</div>';
     }
 

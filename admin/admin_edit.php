@@ -393,7 +393,7 @@ if ($proceed) {
 
     if ($admin_id && check_allow('admin_delete')) {
         echo '      <div class="orsee-form-actions has-text-right">'.
-                    button_link_delete('admin_delete.php?admin_id='.urlencode($admin_id).'&csrf_token='.urlencode(csrf__get_token()),lang('delete')).
+                    button_link_delete('admin_delete.php?admin_id='.urlencode($admin_id),lang('delete')).
                 '</div>';
     }
 

@@ -94,7 +94,7 @@ function downloads__list_files_general($showsize=false,$showtype=false,$showdate
                     $out.= '<A HREF="download_edit.php?file='.$upload['upload_id'].'">'.lang('edit').'</A> ';
                 }
                 if ($allow_delete) {
-                    $out.= '<A HREF="download_delete.php?dl='.$upload['upload_id'].'&csrf_token='.urlencode(csrf__get_token()).'">'.lang('delete').'</A>';
+                    $out.= '<A HREF="download_delete.php?dl='.$upload['upload_id'].'">'.lang('delete').'</A>';
                 }
                 if ((!$allow_edit) && (!$allow_delete)) {
                     $out.='-';
@@ -258,7 +258,7 @@ function downloads__list_files_experiment($experiment_id,$showsize=false,$showty
                     $out.= '<A HREF="download_edit.php?file='.$upload['upload_id'].'">'.lang('edit').'</A> ';
                 }
                 if ($allow_delete) {
-                    $out.= '<A HREF="download_delete.php?dl='.$upload['upload_id'].'&csrf_token='.urlencode(csrf__get_token()).'">'.lang('delete').'</A>';
+                    $out.= '<A HREF="download_delete.php?dl='.$upload['upload_id'].'">'.lang('delete').'</A>';
                 }
                 if ((!$allow_edit) && (!$allow_delete)) {
                     $out.='-';

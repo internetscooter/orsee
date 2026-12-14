@@ -85,8 +85,8 @@ if ($proceed) {
             if (!faqId) return;
 
             btn.disabled = true;
-            var voteUrl = "faq_vote.php?eval=true&id=" + encodeURIComponent(faqId) + "&csrf_token=" + encodeURIComponent('.json_encode(csrf__get_token()).');
-            fetch(voteUrl, { credentials: "same-origin" })
+            var voteBody = new URLSearchParams({ eval: "true", id: faqId, csrf_token: '.json_encode(csrf__get_token()).' });
+            fetch("faq_vote.php", { method: "POST", body: voteBody, credentials: "same-origin" })
                 .then(function () {
                     var countNode = document.querySelector("[data-faq-count=\'" + faqId + "\']");
                     if (countNode) {

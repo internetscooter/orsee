@@ -213,7 +213,7 @@ if ($proceed) {
     $delete_button='';
     if (!in_array($field_name,array('email','language','subscriptions'),true)) {
         $delete_button=button_link(
-            'options_participant_profile_delete.php?mysql_column_name='.urlencode($field_name).'&csrf_token='.urlencode(csrf__get_token()),
+            'options_participant_profile_delete.php?mysql_column_name='.urlencode($field_name),
             lang('delete'),
             'trash-o',
             '',

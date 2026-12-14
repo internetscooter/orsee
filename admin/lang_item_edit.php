@@ -432,7 +432,7 @@ if ($proceed) {
                         </div>
                         <div class="orsee-form-row-col has-text-right">';
     if ($item!=='public_content' && $id && check_allow($allow_cat.'_delete')) {
-        echo button_link('lang_item_delete.php?id='.urlencode($id).'&item='.urlencode($item).'&csrf_token='.urlencode(csrf__get_token()), lang('delete'), 'trash-o', '', '', 'orsee-btn--delete');
+        echo button_link('lang_item_delete.php?id='.urlencode($id).'&item='.urlencode($item), lang('delete'), 'trash-o', '', '', 'orsee-btn--delete');
     }
     echo '              </div>
                     </div>

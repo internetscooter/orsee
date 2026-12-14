@@ -825,7 +825,6 @@ function query__resulthead_participantsearch() {
     // save query button
     $cgivars=array();
     $cgivars[]="save_query=true";
-    $cgivars[]='csrf_token='.urlencode(csrf__get_token());
     if (isset($_REQUEST['search_sort'])) {
         $cgivars[]='search_sort='.urlencode($_REQUEST['search_sort']);
     }
@@ -835,11 +834,7 @@ function query__resulthead_participantsearch() {
     if (isset($_REQUEST['experiment_id']) && $_REQUEST['experiment_id']) {
         $cgivars[]='experiment_id='.(int)$_REQUEST['experiment_id'];
     }
-    echo '<A HREF="'.thisdoc();
-    if (count($cgivars)>0) {
-        echo '?'.implode("&",$cgivars);
-    }
-    echo '" class="button orsee-btn"><i class="fa fa-floppy-o" style="padding: 0 0.3em 0 0"></i>'.lang('save_query').'</A>';
+    echo button_post(thisdoc().'?'.implode("&",$cgivars),lang('save_query'),'floppy-o');
     echo '</div>';
 
     echo '</div>';

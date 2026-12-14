@@ -79,8 +79,8 @@ if ($proceed) {
                 </div>
                 <div class="field orsee-form-row-grid orsee-form-row-grid--2" style="align-items: center;">
                     <div class="orsee-form-row-col">
-                        '.button_link(
-        'events_delete.php?event_id='.$event_id.'&reallydelete=true&csrf_token='.urlencode(csrf__get_token()),
+                        '.button_post(
+        'events_delete.php?event_id='.$event_id.'&reallydelete=true',
         lang('yes_delete'),
         'check-square',
         '',
@@ -89,8 +89,8 @@ if ($proceed) {
     ).'
                     </div>
                     <div class="orsee-form-row-col has-text-right">
-                        '.button_link(
-        'events_delete.php?event_id='.$event_id.'&betternot=true&csrf_token='.urlencode(csrf__get_token()),
+                        '.button_post(
+        'events_delete.php?event_id='.$event_id.'&betternot=true',
         lang('no_sorry'),
         'undo'
     ).'

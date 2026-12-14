@@ -168,7 +168,7 @@ if ($proceed) {
                                 <div class="orsee-form-row-col has-text-right">';
 
     if ($faq_id && check_allow('faq_delete')) {
-        echo button_link('faq_delete.php?faq_id='.urlencode($faq_id).'&csrf_token='.urlencode(csrf__get_token()),
+        echo button_link('faq_delete.php?faq_id='.urlencode($faq_id),
             lang('delete'),'trash-o','','','orsee-btn--delete');
     }
     echo '                      </div>

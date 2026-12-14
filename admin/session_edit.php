@@ -379,7 +379,7 @@ if ($proceed) {
 
     if ($show_delete) {
         echo '      <div class="orsee-form-actions has-text-right">'.
-                    button_link_delete('session_delete.php?session_id='.$edit['session_id'].'&csrf_token='.urlencode(csrf__get_token()),lang('delete')).
+                    button_link_delete('session_delete.php?session_id='.$edit['session_id'],lang('delete')).
                 '</div>';
     }
 

@@ -1482,6 +1482,54 @@ function button_link($link,$text,$icon="",$button_style="",$aextra="",$class_ext
     return $out;
 }
 
+/**
+ * Like button_link(), but the action is sent as a POST request with the CSRF token in the body
+ * (state-changing actions must not carry the token in the URL: logs, history, Referer).
+ * Renders a <button>; a small script builds a detached form on click, so it is safe to use
+ * inside other forms. $link is 'page.php?param=value&...' (no csrf_token).
+ */
+function button_post($link,$text,$icon="",$button_style="",$aextra="",$class_extra="") {
+    static $script_done=false;
+    $out='';
+    if (!$script_done) {
+        $script_done=true;
+        $out.='<script type="text/javascript">
+document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-orsee-post]") : null;
+    if (!b) return;
+    e.preventDefault();
+    var u = new URL(b.getAttribute("data-orsee-post"), window.location.href);
+    if (u.origin !== window.location.origin) return;
+    var f = document.createElement("form");
+    f.method = "post";
+    f.action = u.pathname;
+    f.style.display = "none";
+    var add = function (n, v) { var i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = v; f.appendChild(i); };
+    u.searchParams.forEach(function (v, n) { if (n !== "csrf_token") add(n, v); });
+    add("csrf_token", b.getAttribute("data-csrf"));
+    document.body.appendChild(f);
+    f.submit();
+});
+</script>';
+    }
+    $out.='<button type="button" data-orsee-post="'.esc_html($link).'" data-csrf="'.esc_html(csrf__get_token()).'" class="button orsee-btn';
+    if ($class_extra) {
+        $out.=' '.$class_extra;
+    }
+    $out.='"';
+    if ($button_style) {
+        $out.=' style="'.$button_style.'"';
+    }
+    if ($aextra) {
+        $out.=' '.$aextra;
+    }
+    $out.='>';
+    if ($icon) {
+        $out.='<i class="fa fa-'.$icon.'" style="padding: 0 0.3em 0 0"></i>';
+    }
+    $out.=$text.'</button>';
+    return $out;
+}
 function button_back($link,$text='',$button_style='',$aextra='',$class_extra='') {
     // build back action link with RTL-aware arrow icon
     if ($text==='') {

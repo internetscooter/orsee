@@ -129,12 +129,11 @@ if ($proceed) {
                 $cgivars[]='search_sort='.urlencode($sort);
             }
             $cgivars[]='experiment_id='.$experiment_id;
-            $cgivars[]='csrf_token='.urlencode(csrf__get_token());
             $link=thisdoc();
             if (count($cgivars)>0) {
                 $link.='?'.implode("&",$cgivars);
             }
-            echo button_link($link,lang('activate_query_permanently'),'toggle-on');
+            echo button_post($link,lang('activate_query_permanently'),'toggle-on');
             $perm_queries=query__get_permanent($experiment_id);
             if (count($perm_queries)>0) {
                 echo '<BR>'.lang('found_active_permanent_query');
