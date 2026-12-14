@@ -458,16 +458,11 @@ function get_entropy($array) {
 }
 
 function or_get_token($length,$entropy="") {
-    $rnd=$entropy.mt_rand();
-    if (function_exists('openssl_random_pseudo_bytes') && strpos(php_uname('s'), 'Windows') === false) {
-        $rnd .= hexdec(bin2hex(openssl_random_pseudo_bytes($length)));
-    }
-    if (function_exists('hash')) {
-        $hash=hash('sha256',$rnd);
-    } else {
-        $hash=sha1($rnd);
-    }
-    return substr(base64_encode($hash),0,$length);
+    // URL-safe random token of $length characters, 6 bits of CSPRNG output per character.
+    // (The old version mixed mt_rand() with hexdec() of random bytes, which overflows to a float
+    // and kept only ~46 random bits.) $entropy is no longer needed and ignored.
+    $bytes=random_bytes((int)ceil($length*3/4)+1);
+    return substr(rtrim(strtr(base64_encode($bytes),'+/','-_'),'='),0,$length);
 }
 
 // generate random number
