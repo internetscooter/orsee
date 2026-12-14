@@ -182,7 +182,7 @@ if ($proceed) {
             $participant['last_profile_update']=$participant['creation_time'];
             $participant['status_id']=0;
             $participant['subpool_id']=$selected_subpool;
-            if (!isset($participant['language']) || !$participant['language']) {
+            if (!isset($participant['language']) || !in_array($participant['language'],lang__get_part_langs(),true)) {
                 $participant['language']=$settings['public_standard_language'];
             }
             $save_allowed_fields=array_values(array_unique(array_merge(

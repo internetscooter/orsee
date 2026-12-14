@@ -555,6 +555,11 @@ function lang__load_lang_cat($content_type,$language="",$order='content_name') {
     if (!$language) {
         $language=lang('lang');
     }
+    // $language is used as a column name below
+    if (!in_array($language,get_languages(),true)) {
+        global $settings;
+        $language=$settings['public_standard_language'];
+    }
     if ($order==='fixed_order') {
         $order_by='order_number';
     } elseif ($order==='alphabetically') {

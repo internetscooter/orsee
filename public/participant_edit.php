@@ -59,6 +59,9 @@ if ($proceed) {
                 message(lang('profile_confirmed').'<BR>');
             }
             $participant=$form_input;
+            if (isset($participant['language']) && !in_array($participant['language'],lang__get_part_langs(),true)) {
+                unset($participant['language']);   // keep the stored value
+            }
 
             $participant['last_profile_update']=time();
             $save_allowed_fields=array_values(array_unique(array_merge(

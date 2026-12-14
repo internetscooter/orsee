@@ -58,8 +58,10 @@ if ($proceed) {
         $_SESSION['expadmindata']=$expadmindata;
     }
 
-    if (!isset($expadmindata['language'])) {
+    // the language code is used as a column name in SQL: only accept installed languages
+    if (!isset($expadmindata['language']) || !in_array($expadmindata['language'],get_languages(),true)) {
         $expadmindata['language']=$settings['admin_standard_language'];
+        $_SESSION['expadmindata']=$expadmindata;
     }
 
     $authdata['language']=$expadmindata['language'];
