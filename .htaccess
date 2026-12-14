@@ -1,0 +1,22 @@
+# ORSEE web-server hardening (Apache 2.4, needs "AllowOverride All" or at least
+# "AllowOverride AuthConfig FileInfo Indexes" for this directory).
+# See install/SECURITY-HARDENING.md for the matching server-level settings.
+
+Options -Indexes
+
+# Never serve version-control data or other dot-files/directories (.git, .env, .htaccess ...)
+<IfModule mod_alias.c>
+    RedirectMatch 404 "/\.(?!well-known/)[^/]*(/|$)"
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+    # Conservative policy that does not restrict ORSEE's inline scripts:
+    # blocks framing by other sites, plugins, <base> hijacking and off-site form posts.
+    Header always set Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>

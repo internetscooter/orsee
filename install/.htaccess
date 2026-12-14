@@ -1,0 +1,2 @@
+# ORSEE: contains secrets/installation files - never served over HTTP
+Require all denied

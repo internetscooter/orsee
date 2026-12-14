@@ -1,0 +1,4 @@
+# ORSEE: PHP here is only include()d by other scripts - deny direct requests
+<FilesMatch "\.(php|inc|tpl)$">
+    Require all denied
+</FilesMatch>
