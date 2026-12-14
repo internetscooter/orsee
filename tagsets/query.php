@@ -1203,28 +1203,34 @@ function query__load_saved_queries($type,$limit=-1,$experiment_id=0,$details=fal
     // type can be participants_search_active, participants_search_all, assign, deassign
 
     $conditions=array();
+    $pars=array();
     if ($type) {
         $types=explode(",",$type);
         $tqueries=array();
-        foreach ($types as $t) {
-            $tqueries[]="query_type='".trim($t)."'";
+        foreach ($types as $i=>$t) {
+            $tqueries[]="query_type=:query_type".$i;
+            $pars[':query_type'.$i]=trim($t);
         }
         $conditions[]="( ".implode(' OR ',$tqueries)." )";
     }
 
     if ($experiment_id) {
-        $conditions[]="( experiment_id='".$experiment_id."' )";
+        $conditions[]="( experiment_id=:experiment_id )";
+        $pars[':experiment_id']=(int)$experiment_id;
     }
 
     $query="SELECT * FROM ".table('queries');
     if (count($conditions)>0) {
         $query.=" WHERE ".implode(" AND ", $conditions);
     }
-    $query.=" ORDER BY ".$order;
-    if ($limit>0) {
-        $query.=" LIMIT ".$limit;
+    if (!preg_match('/^[a-z_]+( (ASC|DESC))?$/i',$order)) {
+        $order="query_time DESC";
     }
-    $result=or_query($query);
+    $query.=" ORDER BY ".$order;
+    if ((int)$limit>0) {
+        $query.=" LIMIT ".(int)$limit;
+    }
+    $result=or_query($query,$pars);
     $queries=array();
     while ($q=pdo_fetch_assoc($result)) {
         if ($details) {
