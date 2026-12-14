@@ -96,7 +96,16 @@ function or_query($query,$pars=array()) {
             $stmt = $db->query($query);
         }
     } catch (PDOException $e) {
-        show_message('<pre>Query error: ' . $e->getMessage(). "\nQuery: ".$query."</pre>");
+        // Details go to the server log only: showing the SQL text and DB error to the browser
+        // helps attackers extract data. Enable $settings__query_debugging_enabled to see them.
+        global $settings__query_debugging_enabled;
+        $ref=substr(md5(uniqid('',true)),0,8);
+        error_log('ORSEE query error ['.$ref.']: '.$e->getMessage().' | Query: '.preg_replace('/\s+/',' ',$query));
+        if (isset($settings__query_debugging_enabled) && $settings__query_debugging_enabled=='y') {
+            show_message('<pre>Query error: '.esc_html($e->getMessage())."\nQuery: ".esc_html($query).'</pre>');
+        } else {
+            show_message('Database error (reference '.$ref.'). Details are in the server log.');
+        }
         $stmt=false;
     }
     $end=stop_query_timer($id);
