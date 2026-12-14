@@ -21,6 +21,9 @@ if ($proceed) {
 if ($proceed) {
     // load experiment data into array experiment
     $experiment=orsee_db_load_array("experiments",$experiment_id,"experiment_id");
+    if (!isset($experiment["experiment_id"])) {
+        redirect("admin/experiment_main.php");
+    }
     if (!check_allow('experiment_restriction_override')) {
         check_experiment_allowed($experiment,"admin/experiment_show.php?experiment_id=".$experiment_id);
     }

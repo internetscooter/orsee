@@ -442,7 +442,9 @@ if ($proceed) {
                             payment_type=0, payment_amt=0
                             WHERE participant_id = :participant_id
                             AND experiment_id= :experiment_id";
-                    $done=or_query($query,$pars);
+                    if (count($pars)>0) {   // nothing to move: running it unparametrized was an SQL error
+                        $done=or_query($query,$pars);
+                    }
                     if (count($allmids)>0) {
                         participant__update_last_enrolment_time($allmids);
                     }
