@@ -13,8 +13,9 @@ function lang($symbol) {
 function load_language($language) {
     global $settings;
     $languages=get_languages();
-    if (in_array($language,$languages)) {
-        $this_lang=$language;
+    $k=array_search($language,$languages,true);
+    if ($k!==false) {
+        $this_lang=$languages[$k];   // value from the column list, not from the caller
     } else {
         $this_lang=$settings['public_standard_language'];
     }
@@ -563,7 +564,11 @@ function lang__load_lang_cat($content_type,$language="",$order='content_name') {
         $language=lang('lang');
     }
     // $language is used as a column name below
-    if (!in_array($language,get_languages(),true)) {
+    $all_languages=get_languages();
+    $k=array_search($language,$all_languages,true);
+    if ($k!==false) {
+        $language=$all_languages[$k];
+    } else {
         global $settings;
         $language=$settings['public_standard_language'];
     }

@@ -35,8 +35,12 @@ if ($proceed) {
 
 if ($proceed) {
     if (isset($_REQUEST['new_language'])) {
-        $expadmindata['language']=$_REQUEST['new_language'];
-        $_SESSION['expadmindata']=$expadmindata;
+        $k=array_search($_REQUEST['new_language'],get_languages(),true);
+        if ($k!==false) {
+            $all_languages=get_languages();
+            $expadmindata['language']=$all_languages[$k];
+            $_SESSION['expadmindata']=$expadmindata;
+        }
     }
 
     // the language code is used as a column name in SQL: only accept installed languages
