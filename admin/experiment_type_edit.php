@@ -2,7 +2,7 @@
 // part of orsee. see orsee.org
 ob_start();
 if (isset($_REQUEST['exptype_id'])) {
-    $exptype_id=$_REQUEST['exptype_id'];
+    $exptype_id=(int)$_REQUEST['exptype_id'];
 } else {
     $exptype_id="";
 }
@@ -28,8 +28,8 @@ if ($proceed) {
         foreach ($map as $etype) {
             $exptype['exptype_map'][$etype]=$etype;
         }
-        $query="SELECT * from ".table('lang')." WHERE content_type='experiment_type' AND content_name='".$exptype_id."'";
-        $selfdesc=orsee_query($query);
+        $query="SELECT * from ".table('lang')." WHERE content_type='experiment_type' AND content_name= :exptype_id";
+        $selfdesc=orsee_query($query,array(':exptype_id'=>$exptype_id));
     } else {
         $exptype=array('exptype_name'=>'','exptype_description'=>'');
         $selfdesc=array();
@@ -83,8 +83,8 @@ if ($proceed) {
                 $new_entry=false;
                 $query="SELECT * from ".table('lang')."
                         WHERE content_type='experiment_type'
-                        AND content_name='".$exptype_id."'";
-                $lsub=orsee_query($query);
+                        AND content_name= :exptype_id";
+                $lsub=orsee_query($query,array(':exptype_id'=>$exptype_id));
             }
 
             $exptype=$_REQUEST;

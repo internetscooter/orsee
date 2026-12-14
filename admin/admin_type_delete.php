@@ -74,8 +74,8 @@ if ($proceed) {
 
                 // delete admin type
                 $query="DELETE FROM ".table('admin_types')."
-                        WHERE type_id='".$type_id."'";
-                $done=or_query($query);
+                        WHERE type_id= :type_id";
+                $done=or_query($query,array(':type_id'=>$type['type_id']));
 
                 // bye, bye
                 message(lang('admin_type_deleted').': '.$type['type_name']);
