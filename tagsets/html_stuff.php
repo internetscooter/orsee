@@ -1456,7 +1456,10 @@ function get_style_array() {
 
 function button_link($link,$text,$icon="",$button_style="",$aextra="",$class_extra="") {
     // build generic action link in button style
-    $out='<A HREF="'.$link.'" class="button orsee-btn';
+    if (preg_match('/^\s*(javascript|data|vbscript):/i',(string)$link)) {
+        $link='#';
+    }
+    $out='<A HREF="'.esc_html($link).'" class="button orsee-btn';
     if ($class_extra) {
         $out.=' '.$class_extra;
     }

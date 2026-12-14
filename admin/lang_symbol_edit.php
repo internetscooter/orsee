@@ -92,12 +92,12 @@ if ($proceed) {
     echo '<div class="orsee-panel">
             <div class="orsee-panel-title"><div>'.lang('edit_symbol');
     if ($lang_id) {
-        echo ' '.$content['content_name'];
+        echo ' '.esc_html($content['content_name']);
     }
     echo    '</div></div>
             <div class="orsee-form-shell">
                 <form action="lang_symbol_edit.php" method="post">
-                    <input type="hidden" name="lang_id" value="'.$lang_id.'">
+                    <input type="hidden" name="lang_id" value="'.esc_html($lang_id).'">
                     '.csrf__field().'
                     <div class="field">
                         <label class="label">'.lang('symbol_name').':</label>';

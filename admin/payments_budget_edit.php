@@ -97,14 +97,14 @@ if ($proceed) {
     echo '
             <form action="payments_budget_edit.php" method="POST">'.csrf__field();
     if (isset($budget_id)) {
-        echo '<input type="hidden" name="budget_id" value="'.$budget_id.'">';
+        echo '<input type="hidden" name="budget_id" value="'.esc_html($budget_id).'">';
     }
 
     echo '      <div class="orsee-panel">
                     <div class="orsee-panel-title">
                         <div class="orsee-panel-title-main">'.lang('edit_budget');
     if (isset($budget_id)) {
-        echo ' '.$budget['budget_name'];
+        echo ' '.esc_html($budget['budget_name']);
     }
     echo '                  </div>
                     </div>

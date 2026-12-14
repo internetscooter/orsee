@@ -103,6 +103,9 @@ if ($proceed) {
             // stored and later used in queries: internal type is a slug, external type an id
             $_REQUEST['experiment_type']=preg_replace('/[^a-z_-]/','',strtolower(trim($exptypes[0])));
             $_REQUEST['experiment_ext_type']=(isset($exptypes[1]) ? (int)trim($exptypes[1]) : 0);
+            if (isset($_REQUEST["experiment_link_to_paper"]) && trim($_REQUEST["experiment_link_to_paper"])!=="" && !preg_match("#^https?://#i",trim($_REQUEST["experiment_link_to_paper"]))) {
+                $_REQUEST["experiment_link_to_paper"]="";   // only web links (no javascript: etc.)
+            }
 
             $edit=$_REQUEST;
             $save_allowed_fields=array(
@@ -194,7 +197,7 @@ if ($proceed) {
 
     echo '<form action="experiment_edit.php" method="POST" class="orsee-experiment-edit-form">
             '.csrf__field().'
-            <input type="hidden" name="experiment_id" value="'.$edit['experiment_id'].'">
+            <input type="hidden" name="experiment_id" value="'.esc_html($edit['experiment_id']).'">
             <div class="orsee-panel">
                 <div class="orsee-form-shell">';
 
@@ -207,21 +210,21 @@ if ($proceed) {
     echo '          <div class="field">
                         <label class="label" for="experiment_name">'.lang('internal_name').':</label>
                         <div class="control">
-                            <input id="experiment_name" class="input is-primary orsee-input orsee-input-text" name="experiment_name" type="text" maxlength="100" value="'.stripslashes($edit['experiment_name']).'">
+                            <input id="experiment_name" class="input is-primary orsee-input orsee-input-text" name="experiment_name" type="text" maxlength="100" value="'.esc_html(stripslashes($edit['experiment_name'])).'">
                         </div>
                     </div>';
 
     echo '          <div class="field">
                         <label class="label" for="experiment_public_name">'.lang('public_name').':</label>
                         <div class="control">
-                            <input id="experiment_public_name" class="input is-primary orsee-input orsee-input-text" name="experiment_public_name" type="text" maxlength="100" value="'.stripslashes($edit['experiment_public_name']).'">
+                            <input id="experiment_public_name" class="input is-primary orsee-input orsee-input-text" name="experiment_public_name" type="text" maxlength="100" value="'.esc_html(stripslashes($edit['experiment_public_name'])).'">
                         </div>
                     </div>';
 
     echo '          <div class="field">
                         <label class="label" for="experiment_description">'.lang('internal_description').':</label>
                         <div class="control">
-                            <textarea id="experiment_description" class="textarea is-primary orsee-textarea" name="experiment_description" rows="2" wrap="virtual">'.stripslashes($edit['experiment_description']).'</textarea>
+                            <textarea id="experiment_description" class="textarea is-primary orsee-textarea" name="experiment_description" rows="2" wrap="virtual">'.esc_html(stripslashes($edit['experiment_description'])).'</textarea>
                         </div>
                     </div>';
 
@@ -230,7 +233,7 @@ if ($proceed) {
                         <label class="label" for="public_experiment_note">'.lang('public_experiment_note').':</label>
                         <p class="help">'.lang('public_experiment_note_note').'</p>
                         <div class="control">
-                            <textarea id="public_experiment_note" class="textarea is-primary orsee-textarea" name="public_experiment_note" rows="2" wrap="virtual">'.$edit['public_experiment_note'].'</textarea>
+                            <textarea id="public_experiment_note" class="textarea is-primary orsee-textarea" name="public_experiment_note" rows="2" wrap="virtual">'.esc_html($edit['public_experiment_note']).'</textarea>
                         </div>
                     </div>';
     }
@@ -246,7 +249,7 @@ if ($proceed) {
         foreach ($expexttypes as $exttype) {
             $value=$inttype.','.$exttype['exptype_id'];
             $show=$lang[$inttype].' ("'.$exttype[lang('lang')].'")';
-            echo '<option value="'.$value.'"';
+            echo '<option value="'.esc_html($value).'"';
             if ($value==$edit['experiment_show_type']) {
                 echo ' selected';
             }
@@ -299,7 +302,7 @@ if ($proceed) {
         echo '      <div class="field">
                         <label class="label" for="sender_mail">'.lang('email_sender_address').':</label>
                         <div class="control">
-                            <input id="sender_mail" class="input is-primary orsee-input orsee-input-text" name="sender_mail" type="text" dir="ltr" maxlength="60" value="'.$sender_mail.'">
+                            <input id="sender_mail" class="input is-primary orsee-input orsee-input-text" name="sender_mail" type="text" dir="ltr" maxlength="60" value="'.esc_html($sender_mail).'">
                         </div>
                     </div>';
     }
@@ -310,11 +313,11 @@ if ($proceed) {
                         <div class="orsee-ethics-grid">
                             <div class="control">
                                 <label class="label" for="ethics_by">'.lang('ethics_by').'</label>
-                                <input id="ethics_by" name="ethics_by" class="input is-primary orsee-input" type="text" maxlength="60" value="'.$edit['ethics_by'].'">
+                                <input id="ethics_by" name="ethics_by" class="input is-primary orsee-input" type="text" maxlength="60" value="'.esc_html($edit['ethics_by']).'">
                             </div>
                             <div class="control">
                                 <label class="label" for="ethics_number">'.lang('ethics_number').'</label>
-                                <input id="ethics_number" name="ethics_number" class="input is-primary orsee-input" type="text" dir="ltr" maxlength="50" value="'.$edit['ethics_number'].'">
+                                <input id="ethics_number" name="ethics_number" class="input is-primary orsee-input" type="text" dir="ltr" maxlength="50" value="'.esc_html($edit['ethics_number']).'">
                             </div>
                         </div>
                         <div class="control orsee-ethics-choice-row">
@@ -410,9 +413,9 @@ if ($proceed) {
     echo '          <div class="field">
                         <label class="label" for="experiment_link_to_paper">'.lang('experiment_link_to_paper').':</label>
                         <div class="control">
-                            <input id="experiment_link_to_paper" class="input is-primary orsee-input orsee-input-text" name="experiment_link_to_paper" type="text" dir="ltr" maxlength="200" value="'.stripslashes($edit['experiment_link_to_paper']).'">';
-    if (trim($edit['experiment_link_to_paper'])) {
-        echo '              <a class="orsee-inline-link" target="_blank" href="'.trim($edit['experiment_link_to_paper']).'">'.lang('link').'</a>';
+                            <input id="experiment_link_to_paper" class="input is-primary orsee-input orsee-input-text" name="experiment_link_to_paper" type="text" dir="ltr" maxlength="200" value="'.esc_html(stripslashes($edit['experiment_link_to_paper'])).'">';
+    if (preg_match('#^https?://#i',trim($edit['experiment_link_to_paper']))) {
+        echo '              <a class="orsee-inline-link" target="_blank" rel="noopener noreferrer" href="'.esc_html(trim($edit['experiment_link_to_paper'])).'">'.lang('link').'</a>';
     }
     echo '              </div>
                     </div>';

@@ -70,11 +70,11 @@ if ($proceed) {
                         <label class="label">'.lang('name').':</label>
                         <div class="control">';
     if ($job_name) {
-        echo '<INPUT type="hidden" name="job_name" value="'.$job['job_name'].'">';
+        echo '<INPUT type="hidden" name="job_name" value="'.esc_html($job['job_name']).'">';
         if (isset($lang['cron_job_'.$job['job_name']])) {
             echo $lang['cron_job_'.$job['job_name']];
         } else {
-            echo $job['job_name'];
+            echo esc_html($job['job_name']);
         }
     } else {
         echo '<input class="input is-primary orsee-input orsee-input-text" type="text" name="job_name" maxlength="200" value="">';

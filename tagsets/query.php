@@ -814,7 +814,7 @@ function query__resulthead_participantsearch() {
         $cgivars[]='active=true';
     }
     if (isset($_REQUEST['experiment_id']) && $_REQUEST['experiment_id']) {
-        $cgivars[]='experiment_id='.$_REQUEST['experiment_id'];
+        $cgivars[]='experiment_id='.(int)$_REQUEST['experiment_id'];
     }
     echo '<A HREF="'.thisdoc();
     if (count($cgivars)>0) {
@@ -833,7 +833,7 @@ function query__resulthead_participantsearch() {
         $cgivars[]='active=true';
     }
     if (isset($_REQUEST['experiment_id']) && $_REQUEST['experiment_id']) {
-        $cgivars[]='experiment_id='.$_REQUEST['experiment_id'];
+        $cgivars[]='experiment_id='.(int)$_REQUEST['experiment_id'];
     }
     echo '<A HREF="'.thisdoc();
     if (count($cgivars)>0) {
@@ -866,7 +866,7 @@ function query__resulthead_assign($type='assign') {
         $cgivars[]='active=true';
     }
     if (isset($_REQUEST['experiment_id']) && $_REQUEST['experiment_id']) {
-        $cgivars[]='experiment_id='.$_REQUEST['experiment_id'];
+        $cgivars[]='experiment_id='.(int)$_REQUEST['experiment_id'];
     }
     $backlink=thisdoc();
     if (count($cgivars)>0) {

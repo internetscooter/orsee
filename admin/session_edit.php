@@ -187,8 +187,8 @@ if ($proceed) {
     show_message();
 
     echo '<form action="session_edit.php" method="POST">
-            <input type="hidden" name="session_id" value="'.$edit['session_id'].'">
-            <input type="hidden" name="experiment_id" value="'.$edit['experiment_id'].'">
+            <input type="hidden" name="session_id" value="'.esc_html($edit['session_id']).'">
+            <input type="hidden" name="experiment_id" value="'.esc_html($edit['experiment_id']).'">
             '.csrf__field();
     if (isset($addit) && $addit) {
         echo '<input type="hidden" name="addit" value="true">';
@@ -330,7 +330,7 @@ if ($proceed) {
                         <label class="label" for="session_remarks">'.lang('remarks').':</label>
                         <p class="help">'.lang('session_remarks_note').'</p>
                         <div class="control">
-                            <textarea id="session_remarks" class="textarea is-primary orsee-textarea" name="session_remarks" rows="3" wrap="virtual">'.$edit['session_remarks'].'</textarea>
+                            <textarea id="session_remarks" class="textarea is-primary orsee-textarea" name="session_remarks" rows="3" wrap="virtual">'.esc_html($edit['session_remarks']).'</textarea>
                         </div>
                     </div>';
 
@@ -339,7 +339,7 @@ if ($proceed) {
                         <label class="label" for="public_session_note">'.lang('public_session_note').':</label>
                         <p class="help">'.lang('public_session_note_note').'</p>
                         <div class="control">
-                            <textarea id="public_session_note" class="textarea is-primary orsee-textarea" name="public_session_note" rows="3" wrap="virtual">'.$edit['public_session_note'].'</textarea>
+                            <textarea id="public_session_note" class="textarea is-primary orsee-textarea" name="public_session_note" rows="3" wrap="virtual">'.esc_html($edit['public_session_note']).'</textarea>
                         </div>
                     </div>';
     }

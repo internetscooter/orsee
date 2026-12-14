@@ -136,7 +136,7 @@ if ($proceed) {
     asort($event_experimenter_options);
 
     echo '<form action="events_edit.php" method="POST">
-        <input type="hidden" name="event_id" value="'.$edit['event_id'].'">
+        <input type="hidden" name="event_id" value="'.esc_html($edit['event_id']).'">
         '.csrf__field();
     if (isset($addit) && $addit) {
         echo '<input type="hidden" name="addit" value="true">';
@@ -196,21 +196,21 @@ if ($proceed) {
                 <div class="field">
                     <label class="label" for="reason">'.lang('description').':</label>
                     <div class="control">
-                        <input id="reason" class="input is-primary orsee-input orsee-input-text" type="text" name="reason" maxlength="200" value="'.$edit['reason'].'">
+                        <input id="reason" class="input is-primary orsee-input orsee-input-text" type="text" name="reason" maxlength="200" value="'.esc_html($edit['reason']).'">
                     </div>
                 </div>
                 <div class="field">
                     <label class="label" for="reason_public">'.lang('labspace_public_description').':</label>
                     <p class="help">'.lang('labspace_public_description_note').'</p>
                     <div class="control">
-                        <input id="reason_public" class="input is-primary orsee-input orsee-input-text" type="text" name="reason_public" maxlength="200" value="'.$edit['reason_public'].'">
+                        <input id="reason_public" class="input is-primary orsee-input orsee-input-text" type="text" name="reason_public" maxlength="200" value="'.esc_html($edit['reason_public']).'">
                     </div>
                 </div>';
     if ($settings['enable_event_participant_numbers']=='y') {
         echo '  <div class="field">
                     <label class="label" for="number_of_participants">'.lang('number_of_participants').':</label>
                     <div class="control">
-                        <input id="number_of_participants" class="input is-primary orsee-input orsee-input-text" type="text" name="number_of_participants" dir="ltr" maxlength="5" value="'.$edit['number_of_participants'].'">
+                        <input id="number_of_participants" class="input is-primary orsee-input orsee-input-text" type="text" name="number_of_participants" dir="ltr" maxlength="5" value="'.esc_html($edit['number_of_participants']).'">
                     </div>
                 </div>';
     }

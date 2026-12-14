@@ -143,7 +143,7 @@ if ($proceed) {
     echo '<form action="admin_edit.php" method="post">'.csrf__field();
 
     if ($admin_id) {
-        echo '<input type="hidden" name="admin_id" value="'.$admin_id.'">';
+        echo '<input type="hidden" name="admin_id" value="'.esc_html($admin_id).'">';
     } else {
         echo '<input type="hidden" name="new" value="true">';
     }
@@ -152,7 +152,7 @@ if ($proceed) {
                 <div class="orsee-panel-title">
                     <div class="orsee-panel-title-main">'.lang('edit_profile_for').' ';
     if ($admin_id) {
-        echo $admin['adminname'];
+        echo esc_html($admin['adminname']);
     } else {
         echo lang('new_administrator');
     }
@@ -164,9 +164,9 @@ if ($proceed) {
                         <label class="label">'.lang('username').':</label>
                         <div class="control">';
     if (check_allow('admin_edit')) {
-        echo '<input class="input is-primary orsee-input orsee-input-text" name="adminname" type="text" maxlength="40" value="'.$admin['adminname'].'">';
+        echo '<input class="input is-primary orsee-input orsee-input-text" name="adminname" type="text" maxlength="40" value="'.esc_html($admin['adminname']).'">';
     } else {
-        echo $admin['adminname'];
+        echo esc_html($admin['adminname']);
     }
     echo '              </div>
                     </div>';
@@ -175,20 +175,20 @@ if ($proceed) {
                         <div class="orsee-form-row-col">
                             <label class="label">'.lang('firstname').':</label>
                             <div class="control">
-                                <input class="input is-primary orsee-input orsee-input-text" name="fname" type="text" maxlength="50" value="'.$admin['fname'].'">
+                                <input class="input is-primary orsee-input orsee-input-text" name="fname" type="text" maxlength="50" value="'.esc_html($admin['fname']).'">
                             </div>
                         </div>
                         <div class="orsee-form-row-col">
                             <label class="label">'.lang('lastname').':</label>
                             <div class="control">
-                                <input class="input is-primary orsee-input orsee-input-text" name="lname" type="text" maxlength="50" value="'.$admin['lname'].'">
+                                <input class="input is-primary orsee-input orsee-input-text" name="lname" type="text" maxlength="50" value="'.esc_html($admin['lname']).'">
                             </div>
                         </div>
                     </div>
                     <div class="field">
                         <label class="label">'.lang('email').':</label>
                         <div class="control">
-                            <input class="input is-primary orsee-input orsee-input-text" name="email" type="text" dir="ltr" maxlength="200" value="'.$admin['email'].'">
+                            <input class="input is-primary orsee-input orsee-input-text" name="email" type="text" dir="ltr" maxlength="200" value="'.esc_html($admin['email']).'">
                         </div>
                     </div>';
 
@@ -238,7 +238,7 @@ if ($proceed) {
                             <div class="select is-primary">
                                 <select name="language">';
     foreach ($langs as $language) {
-        echo '<option value="'.$language.'"';
+        echo '<option value="'.esc_html($language).'"';
         if ($language==$clang) {
             echo ' selected';
         }
@@ -411,7 +411,7 @@ if ($proceed) {
                             <div class="control">
                                 <div class="field has-addons">
                                     <div class="control is-expanded">
-                                        <input id="own_calendar_export_url" style="width: 100% !important; max-width: 100% !important; border-inline-end: 0; border-start-start-radius: 0.4rem; border-end-start-radius: 0.4rem; border-start-end-radius: 0; border-end-end-radius: 0;" class="input is-primary orsee-input orsee-input-text" type="text" dir="ltr" readonly value="'.$own_calendar_url.'">
+                                        <input id="own_calendar_export_url" style="width: 100% !important; max-width: 100% !important; border-inline-end: 0; border-start-start-radius: 0.4rem; border-end-start-radius: 0.4rem; border-start-end-radius: 0; border-end-end-radius: 0;" class="input is-primary orsee-input orsee-input-text" type="text" dir="ltr" readonly value="'.esc_html($own_calendar_url).'">
                                     </div>
                                     <div class="control" style="display: flex; align-items: stretch;">
                                         <a href="#" class="orsee-text-input-inline-button orsee-text-input-inline-button--addon" aria-label="'.lang('copy').'" title="'.lang('copy').'" onclick="if(navigator.clipboard){navigator.clipboard.writeText(document.getElementById(\'own_calendar_export_url\').value);} return false;"><i class="fa fa-copy"></i></a>
@@ -427,7 +427,7 @@ if ($proceed) {
                             <div class="control">
                                 <div class="field has-addons">
                                     <div class="control is-expanded">
-                                        <input id="full_calendar_export_url" style="width: 100% !important; max-width: 100% !important; border-inline-end: 0; border-start-start-radius: 0.4rem; border-end-start-radius: 0.4rem; border-start-end-radius: 0; border-end-end-radius: 0;" class="input is-primary orsee-input orsee-input-text" type="text" dir="ltr" readonly value="'.$full_calendar_url.'">
+                                        <input id="full_calendar_export_url" style="width: 100% !important; max-width: 100% !important; border-inline-end: 0; border-start-start-radius: 0.4rem; border-end-start-radius: 0.4rem; border-start-end-radius: 0; border-end-end-radius: 0;" class="input is-primary orsee-input orsee-input-text" type="text" dir="ltr" readonly value="'.esc_html($full_calendar_url).'">
                                     </div>
                                     <div class="control" style="display: flex; align-items: stretch;">
                                         <a href="#" class="orsee-text-input-inline-button orsee-text-input-inline-button--addon" aria-label="'.lang('copy').'" title="'.lang('copy').'" onclick="if(navigator.clipboard){navigator.clipboard.writeText(document.getElementById(\'full_calendar_export_url\').value);} return false;"><i class="fa fa-copy"></i></a>

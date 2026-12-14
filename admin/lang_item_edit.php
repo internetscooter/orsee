@@ -322,8 +322,8 @@ if ($proceed) {
     show_message();
 
     echo '<form action="lang_item_edit.php" method="POST">
-            <input type="hidden" name="id" value="'.$id.'">
-            <input type="hidden" name="item" value="'.$item.'">
+            <input type="hidden" name="id" value="'.esc_html($id).'">
+            <input type="hidden" name="item" value="'.esc_html($item).'">
             <input type="hidden" name="return_to" value="'.htmlspecialchars($return_to).'">
             '.csrf__field().'
             <div class="orsee-panel">

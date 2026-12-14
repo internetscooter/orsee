@@ -33,7 +33,7 @@ if ($proceed) {
     // load invitation languages
     $inv_langs=lang__get_part_langs();
     $lang_dirs=lang__is_rtl_all_langs();
-    $plist_ids=$_SESSION['plist_ids'];
+    $plist_ids=(isset($_SESSION['plist_ids']) && is_array($_SESSION['plist_ids'])) ? $_SESSION['plist_ids'] : array();
     $number=count($plist_ids);
 
     $return_target='admin/';
@@ -135,13 +135,13 @@ if ($proceed) {
         echo '  <div class="field">
                     <label class="label" for="'.$inv_lang.'_subject">'.lang('subject').':</label>
                     <div class="control">
-                        <input id="'.$inv_lang.'_subject" class="input is-primary orsee-input orsee-input-text" dir="'.$field_dir.'" type="text" name="'.$inv_lang.'_subject" maxlength="80" value="'.$_REQUEST[$inv_lang.'_subject'].'">
+                        <input id="'.$inv_lang.'_subject" class="input is-primary orsee-input orsee-input-text" dir="'.$field_dir.'" type="text" name="'.$inv_lang.'_subject" maxlength="80" value="'.esc_html($_REQUEST[$inv_lang.'_subject']).'">
                     </div>
                 </div>
                 <div class="field">
                     <label class="label" for="'.$inv_lang.'_body">'.lang('body_of_message').':</label>
                     <div class="control">
-                        <textarea id="'.$inv_lang.'_body" class="textarea is-primary orsee-textarea" dir="'.$field_dir.'" name="'.$inv_lang.'_body" wrap="virtual" rows="20">'.$_REQUEST[$inv_lang.'_body'].'</textarea>
+                        <textarea id="'.$inv_lang.'_body" class="textarea is-primary orsee-textarea" dir="'.$field_dir.'" name="'.$inv_lang.'_body" wrap="virtual" rows="20">'.esc_html($_REQUEST[$inv_lang.'_body']).'</textarea>
                     </div>
                 </div>
             </div>';

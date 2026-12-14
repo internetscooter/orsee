@@ -160,7 +160,7 @@ if ($proceed) {
     echo '
             <form action="participant_status_edit.php" method="POST">'.csrf__field();
     if (isset($status_id)) {
-        echo '<input type="hidden" name="status_id" value="'.$status_id.'">';
+        echo '<input type="hidden" name="status_id" value="'.esc_html($status_id).'">';
     }
 
     echo '
@@ -168,7 +168,7 @@ if ($proceed) {
                     <div class="orsee-panel-title">
                         <div class="orsee-panel-title-main">'.lang('edit_participant_status');
     if (isset($status_id)) {
-        echo ' '.$status_name[lang('lang')];
+        echo ' '.esc_html($status_name[lang('lang')]);
     }
     echo '              </div>
                     </div>

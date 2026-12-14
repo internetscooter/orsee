@@ -434,7 +434,7 @@ if ($proceed) {
                     condfields.forEach(function (field) {
                         field.style.display = "none";
                     });
-                    var typeclass = ("'.$field['type'].'" === "textarea") ? "cond-textarea" : "'.$field['type'].'";
+                    var typeclass = ('.json_encode((string)$field['type'],JSON_HEX_TAG|JSON_HEX_QUOT|JSON_HEX_APOS|JSON_HEX_AMP).' === "textarea") ? "cond-textarea" : '.json_encode((string)$field['type'],JSON_HEX_TAG|JSON_HEX_QUOT|JSON_HEX_APOS|JSON_HEX_AMP).';
                     var visibleFields = document.querySelectorAll("." + typeclass);
                     visibleFields.forEach(function (field) {
                         field.style.display = "";

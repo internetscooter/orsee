@@ -287,7 +287,7 @@ function calendar__display_calendar($admin = false) {
     global $lang, $color, $settings;
     $displayfrom = time();
     if (isset($_REQUEST['displayfrom'])) {
-        $displayfrom = $_REQUEST['displayfrom'];
+        $displayfrom = (int)$_REQUEST['displayfrom'];
     }
     $wholeyear = false;
     if (isset($_REQUEST['wholeyear']) && $admin) {

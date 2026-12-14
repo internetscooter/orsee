@@ -615,7 +615,7 @@ if ($proceed) {
     foreach ($participants as $p) {
         $pnr++;
         $p['order_number']=$pnr;
-        echo '<INPUT type="hidden" name="pid['.$p['participant_id'].']" value="'.$p['participant_id'].'">';
+        echo '<INPUT type="hidden" name="pid['.$p['participant_id'].']" value="'.esc_html($p['participant_id']).'">';
         echo '<div class="orsee-table-row';
         if ($shade) {
             echo ' is-alt';
@@ -651,18 +651,18 @@ if ($proceed) {
             echo '>'.lang('check_for_free_places_in_session').'</label></div></div></div></div>';
         }
         echo '<div class="orsee-form-actions has-text-centered">
-                <INPUT type=hidden name="experiment_id" value="'.$experiment_id.'">';
+                <INPUT type=hidden name="experiment_id" value="'.esc_html($experiment_id).'">';
         if ($session_id) {
-            echo '<INPUT type=hidden name="session_id" value="'.$session_id.'">';
+            echo '<INPUT type=hidden name="session_id" value="'.esc_html($session_id).'">';
         }
         if ($pstatus!='') {
-            echo '<INPUT type=hidden name="pstatus" value="'.$pstatus.'">';
+            echo '<INPUT type=hidden name="pstatus" value="'.esc_html($pstatus).'">';
         }
         if ($focus) {
-            echo '<INPUT type=hidden name="focus" value="'.$focus.'">';
+            echo '<INPUT type=hidden name="focus" value="'.esc_html($focus).'">';
         }
         if ($sort) {
-            echo '<INPUT type=hidden name="sort" value="'.$sort.'">';
+            echo '<INPUT type=hidden name="sort" value="'.esc_html($sort).'">';
         }
         echo '<span id="change_button_note" class="orsee-font-compact"><B>&nbsp;<BR></B></span>';
         echo '  <INPUT class="button orsee-btn" type=submit name="change" value="'.lang('change').'">
@@ -828,7 +828,7 @@ if ($proceed) {
         }
         echo '<FONT color="'.$statecolor.'">'.lang('session_reminder').': '.$state.'</FONT><BR>';
         echo $explanation.'<BR><FORM action="session_send_reminder.php" method="POST">'.csrf__field().
-            '<INPUT type=hidden name="session_id" value="'.$session_id.'">'.
+            '<INPUT type=hidden name="session_id" value="'.esc_html($session_id).'">'.
             '<INPUT class="button" type=submit name="submit" value="'.$send_button_title.'"></FORM>';
     }
     echo '      </div><div class="column has-text-right">';

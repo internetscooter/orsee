@@ -82,9 +82,9 @@ if ($proceed) {
 
     echo '<div style="text-align: center; margin-bottom: 0.8rem;">';
     echo '<FORM action="lang_edit.php" style="display: inline-flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; justify-content: center;">';
-    echo '<INPUT type="hidden" name="el" value="'.$el.'">';
-    echo '<INPUT type="hidden" name="letter" value="'.$letter.'">';
-    echo '<input class="input is-primary orsee-input" type="text" name="search" maxlength="200" value="'.$search.'">';
+    echo '<INPUT type="hidden" name="el" value="'.esc_html($el).'">';
+    echo '<INPUT type="hidden" name="letter" value="'.esc_html($letter).'">';
+    echo '<input class="input is-primary orsee-input" type="text" name="search" maxlength="200" value="'.esc_html($search).'">';
     echo '<INPUT class="button orsee-btn" type="submit" name="dosearch" value="'.lang('search').'">';
     echo '</FORM>';
     echo '</div>';
@@ -98,9 +98,9 @@ if ($proceed) {
     echo '<div style="text-align: center; margin-bottom: 0.6rem;">';
     while ($line=pdo_fetch_assoc($result)) {
         if ($line['letter']!=$letter) {
-            echo '<A HREF="lang_edit.php?el='.$el.'&letter='.$line['letter'].'">'.$line['letter'].'</A>&nbsp; ';
+            echo '<A HREF="lang_edit.php?el='.urlencode($el).'&letter='.urlencode($line['letter']).'">'.esc_html($line['letter']).'</A>&nbsp; ';
         } else {
-            echo $letter.'&nbsp; ';
+            echo esc_html($letter).'&nbsp; ';
         }
     }
     echo '</div>';
@@ -112,9 +112,9 @@ if ($proceed) {
     echo '<div style="text-align: center; margin-bottom: 0.8rem;">'.lang('symbols').': '.$number.'</div>
 
         <FORM action="lang_edit.php" method=post>
-        <INPUT type=hidden name="el" value="'.$el.'">
-        <INPUT type=hidden name="letter" value="'.$letter.'">
-        <INPUT type=hidden name="search" value="'.$search.'">
+        <INPUT type=hidden name="el" value="'.esc_html($el).'">
+        <INPUT type=hidden name="letter" value="'.esc_html($letter).'">
+        <INPUT type=hidden name="search" value="'.esc_html($search).'">
         '.csrf__field().'
         <div class="orsee-options-actions-center" style="margin-bottom: 0.42rem;">
             <INPUT class="button orsee-btn" type=submit name="alter_lang" value="'.lang('change').'">
@@ -137,11 +137,11 @@ if ($proceed) {
             $shade=true;
         }
         echo '<div class="'.$row_class.'">
-                <div class="orsee-table-cell" data-label="'.lang('symbol').'" style="white-space: nowrap; vertical-align: top;">'.$line['content_name'].'</div>
+                <div class="orsee-table-cell" data-label="'.lang('symbol').'" style="white-space: nowrap; vertical-align: top;">'.esc_html($line['content_name']).'</div>
                 <div class="orsee-table-cell" data-label="'.lang('lang').'" style="vertical-align: top;">'.$lang[$line['content_name']].'</div>
                 <div class="orsee-table-cell" data-label="'.$el.'" style="vertical-align: top;">
-                    <textarea class="textarea is-primary orsee-textarea orsee-textarea-compact" dir="'.$field_dir.'" style="min-width: 26rem;" rows="3" name="symbols['.$line['content_name'].']">'.
-                        trim(stripslashes($line[$el])).'</textarea>
+                    <textarea class="textarea is-primary orsee-textarea orsee-textarea-compact" dir="'.$field_dir.'" style="min-width: 26rem;" rows="3" name="symbols['.esc_html($line['content_name']).']">'.
+                        esc_html(trim(stripslashes($line[$el]))).'</textarea>
                 </div>
                 <div class="orsee-table-cell orsee-table-action" data-label="'.lang('action').'" style="vertical-align: top;">'.
                     button_link('lang_symbol_edit.php?lang_id='.$line['lang_id'],lang('edit'),'pencil-square-o','','','orsee-btn-compact')

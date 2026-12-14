@@ -147,9 +147,9 @@ if ($proceed) {
         $block_header.=': '.trim((string)$block['short_name']);
     }
     echo '<div class="orsee-panel">';
-    echo '<div class="orsee-panel-title"><div>'.lang('edit_layout').': '.$layout_name.', '.$block_header.'</div></div>';
+    echo '<div class="orsee-panel-title"><div>'.lang('edit_layout').': '.esc_html($layout_name).', '.esc_html($block_header).'</div></div>';
     echo '<form action="options_participant_profile_block.php" method="POST">';
-    echo '<input type="hidden" name="item_name" value="'.$item_name.'">';
+    echo '<input type="hidden" name="item_name" value="'.esc_html($item_name).'">';
     echo '<input type="hidden" name="block_id" value="'.htmlspecialchars($block_id,ENT_QUOTES).'">';
     echo csrf__field();
     echo '<div class="orsee-form-shell">';

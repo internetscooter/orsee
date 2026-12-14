@@ -355,7 +355,7 @@ if ($proceed) {
                     field.style.display = "none";
                 });
                 var typeSelect=document.getElementById("type_select");
-                var typeval=typeSelect ? typeSelect.value : "'.$field['type'].'";
+                var typeval=typeSelect ? typeSelect.value : '.json_encode((string)$field['type'],JSON_HEX_TAG|JSON_HEX_QUOT|JSON_HEX_APOS|JSON_HEX_AMP).';
                 var typeclass = (typeval === "textarea") ? "cond-textarea" : typeval;
                 var visibleFields = document.querySelectorAll("." + typeclass);
                 visibleFields.forEach(function (field) {
@@ -369,7 +369,7 @@ if ($proceed) {
                 var modeSelect=document.getElementById("date_default_mode_select");
                 var fixedFields=document.querySelectorAll(".date-default-fixed");
                 var showFixed=false;
-                var typeval=typeSelect ? typeSelect.value : "'.$field['type'].'";
+                var typeval=typeSelect ? typeSelect.value : '.json_encode((string)$field['type'],JSON_HEX_TAG|JSON_HEX_QUOT|JSON_HEX_APOS|JSON_HEX_AMP).';
                 if (typeval==="date" && modeSelect && modeSelect.value==="fixed") showFixed=true;
                 fixedFields.forEach(function(field) {
                     field.style.display=showFixed ? "" : "none";

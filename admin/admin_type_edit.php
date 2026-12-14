@@ -119,18 +119,18 @@ if ($proceed) {
     echo '<div class="orsee-options-list-panel">';
     echo '<FORM action="admin_type_edit.php" method="post">'.csrf__field().'
 ';
-    echo '<INPUT type="hidden" name="type_id" value="'.$type_id.'">';
+    echo '<INPUT type="hidden" name="type_id" value="'.esc_html($type_id).'">';
 
     echo '<div class="orsee-panel orsee-option-section">';
     echo '<div class="orsee-panel-title"><div>'.lang('edit_admin_type');
     if ($type_id) {
-        echo ': '.$type['type_name'];
+        echo ': '.esc_html($type['type_name']);
     }
     echo '</div></div>';
     if (!$type_id) {
         echo '<div class="field" style="display: flex; align-items: center; gap: 0.45rem;">';
         echo '<label class="label" style="margin: 0;">'.lang('name').':</label>';
-        echo '<input class="input" type="text" name="type_name" size="20" maxlength="20" value="'.$type['type_name'].'" style="max-width: 420px;">';
+        echo '<input class="input" type="text" name="type_name" size="20" maxlength="20" value="'.esc_html($type['type_name']).'" style="max-width: 420px;">';
         echo '</div>';
     }
     echo '<div class="orsee-options-actions-center orsee-stat-actions">';
