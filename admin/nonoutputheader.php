@@ -34,6 +34,13 @@ if ($proceed) {
 }
 
 if ($proceed) {
+    // same as admin/header.php: a requested password change comes first (also for downloads/exports)
+    if (isset($expadmindata['pw_update_requested']) && $expadmindata['pw_update_requested'] && $document!="admin_logout.php") {
+        redirect("admin/admin_pw.php");
+    }
+}
+
+if ($proceed) {
     if (isset($_REQUEST['new_language'])) {
         $k=array_search($_REQUEST['new_language'],get_languages(),true);
         if ($k!==false) {

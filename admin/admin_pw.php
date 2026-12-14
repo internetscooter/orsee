@@ -56,6 +56,10 @@ if ($proceed) {
             }
         }
 
+        if (in_array((string)$password,admin__default_passwords(),true)) {
+            message(lang('error_password_does_not_meet_requirements'),'error');
+            $continue=false;
+        }
         if (!preg_match('/'.$settings['admin_password_regexp'].'/',$password)) {
             message(lang('error_password_does_not_meet_requirements'),'error');
             $continue=false;

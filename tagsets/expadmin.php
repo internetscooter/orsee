@@ -78,6 +78,13 @@ function admin__check_login($username,$password) {
         }
     }
 
+    if ($continue && in_array((string)$password,admin__default_passwords(),true)) {
+        // still the password shipped with the installation: force a change before anything else
+        $expadmindata['pw_update_requested']=1;
+        or_query("UPDATE ".table('admin')." SET pw_update_requested=1 WHERE admin_id= :admin_id",
+                 array(':admin_id'=>$expadmindata['admin_id']));
+    }
+
     if ($continue) {
         session_regenerate_id(true);
         $_SESSION['expadmindata']=$expadmindata;
@@ -90,6 +97,11 @@ function admin__check_login($username,$password) {
         }
         return false;
     }
+}
+
+/** Passwords shipped with ORSEE (install/install.sql); never acceptable for a real account. */
+function admin__default_passwords() {
+    return array('install');
 }
 
 function admin__check_has_lockout($admin) {

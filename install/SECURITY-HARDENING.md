@@ -41,3 +41,29 @@ and in `config/settings.php` add `'secure'=>true` to the
 Deployment: do not serve a git checkout's `.git` directory. Either keep the
 `.htaccess` rule above active, or deploy with `git archive`/rsync excluding `.git`.
 Check with: `curl -I https://your.site/orsee/.git/HEAD` (must not be 200).
+
+Accounts after installation
+---------------------------
+
+The installation creates the administrator `orsee_install` with the password
+`install`. Anyone who knows ORSEE can log in with it, and the account has every
+right (installer type).
+
+* ORSEE now forces a password change when someone logs in with the shipped
+  password, and refuses `install` as a new password. Do not rely on that alone:
+* log in once right after installing, set a strong password (or create your own
+  administrator account and then disable `orsee_install` in User management),
+* check from outside: logging in as `orsee_install` / `install` must fail.
+  (The workbench test "the shipped installer password ... is not active" does this.)
+
+Give staff the least privileged admin type that works for them. The
+`experimenter` type can see and edit every experiment unless you enable
+"allow experiment restriction" in the general settings and remove
+`experiment_restriction_override` from that type.
+
+Sessions
+--------
+
+Session ids are stored only as SHA-256 hashes in `or_http_sessions`. Keep
+`session.use_strict_mode = 1` (above): together with the session handler's
+`validateId()` it makes PHP reject session ids it did not issue.
