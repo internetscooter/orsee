@@ -38,6 +38,9 @@ if ($proceed) {
     if ($lang_id && (!isset($content['lang_id']))) {
         redirect("admin/lang_main.php");
     }
+    if ($lang_id && ($content['content_type']!='lang' || in_array($content['content_name'],lang__reserved_symbols(),true))) {
+        redirect("admin/lang_main.php");
+    }
 
     if (isset($_REQUEST['save']) && $_REQUEST['save']) {
         $continue=true;
@@ -49,6 +52,10 @@ if ($proceed) {
                 $continue=false;
             } else {
                 $_REQUEST['content_name']=trim((string)$_REQUEST['content_name']);
+                if (in_array($_REQUEST['content_name'],lang__reserved_symbols(),true)) {
+                    message(lang('error_lang_symbol_name_required'),'error');
+                    $continue=false;
+                }
             }
         }
 

@@ -94,6 +94,9 @@ if ($proceed) {
                         if ($content_type==='' || $content_type==='default_text' || $content_name==='') {
                             continue;
                         }
+                        if ($content_type==='lang' && $content_name==='lang') {
+                            continue;   // the language code is fixed by the column
+                        }
                         $parsed_items[]=array(
                             $content_type,
                             $content_name,

@@ -39,15 +39,20 @@ if ($proceed) {
         }
         $pars=array();
         foreach ($_REQUEST['symbols'] as $symbol => $content) {
+            if (in_array((string)$symbol,lang__reserved_symbols(),true) || !is_string($content)) {
+                continue;
+            }
             $pars[]=array(':content'=>trim($content),':symbol'=>$symbol);
         }
         $query="UPDATE ".table('lang')."
                 SET ".$el."= :content
                 WHERE content_name= :symbol
                 AND content_type='lang'";
-        $done=or_query($query,$pars);
+        if (count($pars)>0) {
+            $done=or_query($query,$pars);
+        }
         message(lang('changes_saved'));
-        log__admin("language_edit_symbols","language:".$edlang);
+        log__admin("language_edit_symbols","language:".$el);
         redirect('admin/lang_edit.php?el='.$el.'&letter='.$letter.'&search='.$search);
     }
 }

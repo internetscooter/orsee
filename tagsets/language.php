@@ -23,7 +23,14 @@ function load_language($language) {
     while ($line = pdo_fetch_assoc($result)) {
         $lang[$line['content_name']]=stripslashes($line['content_value']);
     }
+    // lang('lang') is used as a column name in many queries: never take it from the (editable) table
+    $lang['lang']=$this_lang;
     return $lang;
+}
+
+/** Symbols that describe a language itself; edited only via lang_lang_edit.php, never as normal symbols. */
+function lang__reserved_symbols() {
+    return array('lang','lang_name','lang_icon_base64','lang_flag_iso2','lang_is_rtl');
 }
 
 
