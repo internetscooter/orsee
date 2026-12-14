@@ -463,7 +463,8 @@ function query__get_query_array($posted_array,$experiment_id="") {
         $add=true;
 
         if (isset($params['logical_op']) && $params['logical_op']) {
-            $op=strtoupper($params['logical_op']);
+            // goes verbatim into the SQL: only AND / OR are allowed (the form offers nothing else)
+            $op=query__sanitize_logical_op($params['logical_op']);
         }
 
 

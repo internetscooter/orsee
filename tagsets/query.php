@@ -1,6 +1,11 @@
 <?php
 // part of orsee. see orsee.org
 
+/** Logical operator between query-builder clauses; anything but OR becomes AND (never raw input in SQL). */
+function query__sanitize_logical_op($op) {
+    return (is_string($op) && strtoupper(trim($op))==='OR') ? 'OR' : 'AND';
+}
+
 function query__show_form($hide_modules,$experiment=array(),$load_query="",$button_title='Search and show',$saved_queries=array(),$status_query="",$formextra="") {
     global $lang;
 
@@ -225,7 +230,7 @@ function query__get_query($query_array,$query_id,$additional_clauses,$sort,$reso
         $query.="\n";
         if ($q['ctype']=='bracket_open') {
             if ($q['op']) {
-                $query.=' '.$q['op'];
+                $query.=' '.query__sanitize_logical_op($q['op']);
             }
             $query.=' '.$q['clause']['query'].' ';
         } elseif ($q['ctype']=='bracket_close') {
@@ -239,7 +244,7 @@ function query__get_query($query_array,$query_id,$additional_clauses,$sort,$reso
                 $pars[$p.'_'.$i]=$v;
             }
             $i++;
-            $query.=' '.$q['op'].' ('.$q['clause']['query'].') ';
+            $query.=' '.($q['op'] ? query__sanitize_logical_op($q['op']) : '').' ('.$q['clause']['query'].') ';
         }
     }
     if (count($additional_clauses)>0 && count($query_array['clauses'])>0) {
