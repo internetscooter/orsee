@@ -14,11 +14,16 @@ function pdfoutput__make_part_list($experiment_id,$session_id="",$pstatus="",$fo
 
     $pstatuses=expregister__get_participation_statuses();
 
+    $clause_pars=array();
+    $title=lang('registered_subjects');
+    $clause='1=0';   // no valid selection: empty list (was an SQL error that printed the query)
     if ($session_id) {
-        $clause="session_id = '".$session_id."'";
+        $clause="session_id = :clause_session_id";
+        $clause_pars[':clause_session_id']=(int)$session_id;
         $title=lang('registered_subjects');
     } elseif (isset($pstatuses[$pstatus])) {
-        $clause="pstatus_id = '".$pstatus."'";
+        $clause="pstatus_id = :clause_pstatus_id";
+        $clause_pars[':clause_pstatus_id']=(int)$pstatus;
         if ($pstatus==0) {
             $clause.=" AND session_id != 0";
         }
@@ -46,7 +51,7 @@ function pdfoutput__make_part_list($experiment_id,$session_id="",$pstatus="",$fo
     }
 
     // load participant data for this session/experiment
-    $pars=array(':experiment_id'=>$experiment_id);
+    $pars=array_merge(array(':experiment_id'=>$experiment_id),$clause_pars);
     $select_query="SELECT * FROM ".table('participate_at').", ".table('participants')."
                     WHERE ".table('participate_at').".experiment_id= :experiment_id
                     AND ".table('participate_at').".participant_id=".table('participants').".participant_id

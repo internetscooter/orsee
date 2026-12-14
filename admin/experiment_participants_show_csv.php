@@ -4,7 +4,7 @@ ob_start();
 include("nonoutputheader.php");
 if ($proceed) {
     if (isset($_REQUEST['experiment_id']) && $_REQUEST['experiment_id']) {
-        $experiment_id=$_REQUEST['experiment_id'];
+        $experiment_id=(int)$_REQUEST['experiment_id'];
     } else {
         redirect("admin/experiment_main.php");
     }
@@ -12,7 +12,7 @@ if ($proceed) {
 
 if ($proceed) {
     if (isset($_REQUEST['session_id']) && $_REQUEST['session_id']) {
-        $session_id=$_REQUEST['session_id'];
+        $session_id=(int)$_REQUEST['session_id'];
     } else {
         $session_id='';
     }
@@ -35,6 +35,11 @@ if ($proceed) {
         $sort='';
     }
 
+    // same right as the on-screen participant list (experiment_participants_show.php)
+    $allow=check_allow('experiment_show_participants','experiment_show.php?experiment_id='.$experiment_id);
+}
+
+if ($proceed) {
     if (!check_allow('experiment_restriction_override')) {
         check_experiment_allowed($experiment_id,"admin/experiment_show.php?experiment_id=".$experiment_id);
     }
