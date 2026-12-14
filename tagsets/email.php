@@ -298,7 +298,7 @@ function email__show_email($email,$open_reply=false,$open_note=false) {
     echo '</div>';
 
     echo '<form action="'.thisdoc().'" method="POST" class="orsee-email-main-form">';
-    echo '<input type="hidden" name="message_id" value="'.$email['message_id'].'">';
+    echo '<input type="hidden" name="message_id" value="'.esc_html($email['message_id']).'">';
     echo csrf__field();
     if (isset($_REQUEST['hide_header']) && $_REQUEST['hide_header']) {
         echo '<input type="hidden" name="hide_header" value="true">';
@@ -449,12 +449,12 @@ function email__show_email($email,$open_reply=false,$open_note=false) {
         echo '<a name="replyform"></a>';
         show_message();
         echo '<form name="send_email" action="'.thisdoc().'#replyform" method="POST">';
-        echo '<input type="hidden" name="message_id" value="'.$email['message_id'].'">';
+        echo '<input type="hidden" name="message_id" value="'.esc_html($email['message_id']).'">';
         echo csrf__field();
         if (isset($_REQUEST['hide_header']) && $_REQUEST['hide_header']) {
             echo '<input type="hidden" name="hide_header" value="true">';
         }
-        echo '<input id="replytype" type="hidden" name="replytype" value="'.$replytype.'">';
+        echo '<input id="replytype" type="hidden" name="replytype" value="'.esc_html($replytype).'">';
 
         if (isset($_REQUEST['send_to'])) {
             $to=$_REQUEST['send_to'];
@@ -509,11 +509,11 @@ function email__show_email($email,$open_reply=false,$open_note=false) {
         echo '<div class="orsee-form-shell" style="width: 100%; max-width: 100%;">';
         echo '<div class="field has-text-right"><button type="button" id="close_reply" class="button orsee-btn"><i class="fa fa-times-circle-o fa-lg"></i></button></div>';
         echo '<div class="field"><label class="label">'.lang('email_from').':</label><div class="control">'.$settings['support_mail'].'</div></div>';
-        echo '<div class="field"><label class="label">'.lang('email_to').':</label><div class="control"><input class="input is-primary orsee-input orsee-input-text" type="text" name="send_to" dir="ltr" maxlength="255" value="'.$to.'"></div></div>';
-        echo '<div id="ccfield_replyall" class="field"><label class="label">'.lang('email_cc').':</label><div class="control"><input class="input is-primary orsee-input orsee-input-text" type="text" name="send_cc_replyall" dir="ltr" value="'.$cc_replyall.'"></div></div>';
-        echo '<div id="ccfield_reply" class="field"><label class="label">'.lang('email_cc').':</label><div class="control"><input class="input is-primary orsee-input orsee-input-text" type="text" name="send_cc_reply" dir="ltr" value="'.$cc_reply.'"></div></div>';
-        echo '<div class="field"><label class="label">'.lang('email_subject').':</label><div class="control"><input class="input is-primary orsee-input orsee-input-text" type="text" name="send_subject" maxlength="255" value="'.$subject.'"></div></div>';
-        echo '<div class="field"><div class="control"><textarea class="textarea is-primary orsee-input orsee-textarea" name="send_body" wrap="virtual" rows="17">'.$body.'</textarea></div></div>';
+        echo '<div class="field"><label class="label">'.lang('email_to').':</label><div class="control"><input class="input is-primary orsee-input orsee-input-text" type="text" name="send_to" dir="ltr" maxlength="255" value="'.email__h($to).'"></div></div>';
+        echo '<div id="ccfield_replyall" class="field"><label class="label">'.lang('email_cc').':</label><div class="control"><input class="input is-primary orsee-input orsee-input-text" type="text" name="send_cc_replyall" dir="ltr" value="'.email__h($cc_replyall).'"></div></div>';
+        echo '<div id="ccfield_reply" class="field"><label class="label">'.lang('email_cc').':</label><div class="control"><input class="input is-primary orsee-input orsee-input-text" type="text" name="send_cc_reply" dir="ltr" value="'.email__h($cc_reply).'"></div></div>';
+        echo '<div class="field"><label class="label">'.lang('email_subject').':</label><div class="control"><input class="input is-primary orsee-input orsee-input-text" type="text" name="send_subject" maxlength="255" value="'.email__h($subject).'"></div></div>';
+        echo '<div class="field"><div class="control"><textarea class="textarea is-primary orsee-input orsee-textarea" name="send_body" wrap="virtual" rows="17">'.email__h($body).'</textarea></div></div>';
         echo '<div class="field has-text-centered"><button type="submit" class="button orsee-btn" name="send" value="1">'.lang('send_email').'</button></div>';
         echo '</div></form></div>';
     }
@@ -523,7 +523,7 @@ function email__show_email($email,$open_reply=false,$open_note=false) {
         echo '<a name="noteform"></a>';
         show_message();
         echo '<form name="add_note" action="'.thisdoc().'#noteform" method="POST">';
-        echo '<input type="hidden" name="message_id" value="'.$email['message_id'].'">';
+        echo '<input type="hidden" name="message_id" value="'.esc_html($email['message_id']).'">';
         echo csrf__field();
         if (isset($_REQUEST['hide_header']) && $_REQUEST['hide_header']) {
             echo '<input type="hidden" name="hide_header" value="true">';
@@ -536,7 +536,7 @@ function email__show_email($email,$open_reply=false,$open_note=false) {
         echo '<div class="orsee-form-shell" style="width: 100%; max-width: 100%;">';
         echo '<div class="field has-text-right"><button type="button" id="close_note" class="button orsee-btn"><i class="fa fa-times-circle-o fa-lg"></i></button></div>';
         echo '<div class="field"><div class="control">'.icon('file-text-o','','',' color: var(--color-body-text);','internal note').' '.lang('email_internal_note_by').' '.$expadmindata['fname'].' '.$expadmindata['lname'].'</div></div>';
-        echo '<div class="field"><div class="control"><textarea class="textarea is-primary orsee-input orsee-textarea" name="note_body" wrap="virtual" rows="17">'.$body.'</textarea></div></div>';
+        echo '<div class="field"><div class="control"><textarea class="textarea is-primary orsee-input orsee-textarea" name="note_body" wrap="virtual" rows="17">'.email__h($body).'</textarea></div></div>';
         echo '<div class="field has-text-centered"><button type="submit" class="button orsee-btn" name="addnote" value="1">'.lang('add').'</button></div>';
         echo '</div></form></div>';
     }
@@ -621,7 +621,7 @@ function email__show_buttons($email,$reply_all_button=false,$delete_button=false
     }
     if ($delete_button) {
         echo '<form action="'.thisdoc().'" method="POST" style="display: inline-flex; align-items: center; vertical-align: middle; margin: 0;">';
-        echo '<input type="hidden" name="message_id" value="'.$email['message_id'].'">';
+        echo '<input type="hidden" name="message_id" value="'.esc_html($email['message_id']).'">';
         echo csrf__field();
         if (isset($_REQUEST['hide_header']) && $_REQUEST['hide_header']) {
             echo '<input type="hidden" name="hide_header" value="true">';
@@ -639,14 +639,14 @@ function email__show_buttons($email,$reply_all_button=false,$delete_button=false
 function email__show_headers($email) {
     $from_text='';
     if ($email['message_type']=='reply') {
-        $from_text=experiment__list_experimenters($email['admin_id'],false,true).' <bdi dir="ltr">&lt;'.$email['from_address'].'&gt;</bdi>';
+        $from_text=experiment__list_experimenters($email['admin_id'],false,true).' <bdi dir="ltr">&lt;'.email__h($email['from_address']).'&gt;</bdi>';
     } elseif ($email['message_type']=='note') {
         $from_text=experiment__list_experimenters($email['admin_id'],false,true);
     } else {
         if ($email['from_name']) {
-            $from_text=$email['from_name'].' <bdi dir="ltr">&lt;'.$email['from_address'].'&gt;</bdi>';
+            $from_text=email__h($email['from_name']).' <bdi dir="ltr">&lt;'.email__h($email['from_address']).'&gt;</bdi>';
         } else {
-            $from_text='<bdi dir="ltr">'.$email['from_address'].'</bdi>';
+            $from_text='<bdi dir="ltr">'.email__h($email['from_address']).'</bdi>';
         }
     }
     echo '<div class="orsee-table orsee-table-mobile orsee-table-cells-compact" style="width: 100%; margin-top: 0.5rem;">';
@@ -657,23 +657,23 @@ function email__show_headers($email) {
     if ($email['message_type']!='note') {
         echo '<div class="orsee-table-row">';
         echo '<div class="orsee-table-cell" style="white-space: nowrap;"><strong>'.lang('email_to').':</strong></div>';
-        echo '<div class="orsee-table-cell"><bdi dir="ltr">'.$email['to_address'].'</bdi></div>';
+        echo '<div class="orsee-table-cell"><bdi dir="ltr">'.email__h($email['to_address']).'</bdi></div>';
         echo '</div>';
         if (isset($email['cc_address']) && $email['cc_address']) {
             echo '<div class="orsee-table-row">';
             echo '<div class="orsee-table-cell" style="white-space: nowrap;"><strong>'.lang('email_cc').':</strong></div>';
-            echo '<div class="orsee-table-cell"><bdi dir="ltr">'.$email['cc_address'].'</bdi></div>';
+            echo '<div class="orsee-table-cell"><bdi dir="ltr">'.email__h($email['cc_address']).'</bdi></div>';
             echo '</div>';
         }
         if (isset($email['reply_to_address']) && $email['reply_to_address']) {
             echo '<div class="orsee-table-row">';
             echo '<div class="orsee-table-cell" style="white-space: nowrap;"><strong>'.lang('email_reply_to').':</strong></div>';
-            echo '<div class="orsee-table-cell"><bdi dir="ltr">'.$email['reply_to_address'].'</bdi></div>';
+            echo '<div class="orsee-table-cell"><bdi dir="ltr">'.email__h($email['reply_to_address']).'</bdi></div>';
             echo '</div>';
         }
         echo '<div class="orsee-table-row">';
         echo '<div class="orsee-table-cell" style="white-space: nowrap;"><strong>'.lang('email_subject').':</strong></div>';
-        echo '<div class="orsee-table-cell">'.$email['subject'].'</div>';
+        echo '<div class="orsee-table-cell">'.email__h($email['subject']).'</div>';
         echo '</div>';
     }
     echo '</div>';
@@ -681,7 +681,7 @@ function email__show_headers($email) {
 
 function email__show_body($email) {
     echo '<div style="margin-top: 0.5rem; padding: 0.65rem 0.8rem; border: 1px solid var(--color-border-strong); border-radius: 0.5rem; background: var(--color-content-background-color);">';
-    echo email__format_email($email['body']);
+    echo email__format_email(email__h($email['body']));
     echo '</div>';
 }
 
@@ -696,7 +696,7 @@ function email__show_attachments($email) {
             echo '<A HREF="emails_download_attachment.php?message_id='.
                 urlencode($email['message_id']).'&k='.urlencode($k).'">'.
                 //icon('paperclip').
-                $attachment['filename'].'</A>&nbsp;&nbsp;&nbsp; ';
+                email__h($attachment['filename']).'</A>&nbsp;&nbsp;&nbsp; ';
         }
         echo '</div></div>';
     }
@@ -902,7 +902,7 @@ function email__list_emails($mode='inbox',$id='',$rmode='assigned',$url_string='
         if ($email['message_type']=='note') {
             $linktext.=lang('email_internal_note');
         } else {
-            $linktext.=$email['subject'];
+            $linktext.=email__h($email['subject']);
         }
         $subject_html=$linktext;
         if ($email['has_attachments']) {
@@ -914,19 +914,19 @@ function email__list_emails($mode='inbox',$id='',$rmode='assigned',$url_string='
         if ($is_thread_child) {
             $subject_html='<span style="display:inline-block; margin-inline-start: 1.1rem;">'.$subject_html.'</span>';
         }
-        echo '<div class="orsee-table-cell" data-label="'.htmlspecialchars(lang('email_subject')).'" style="width: 60%;"><a name="'.$email['message_id'].'"></a>'.$subject_html.'</div>';
+        echo '<div class="orsee-table-cell" data-label="'.htmlspecialchars(lang('email_subject')).'" style="width: 60%;"><a name="'.esc_html($email['message_id']).'"></a>'.$subject_html.'</div>';
 
         // from
         $from_html='';
         if ($email['message_type']=='reply') {
-            $from_html.=experiment__list_experimenters($email['admin_id'],false,true).' <bdi dir="ltr">&lt;'.$email['from_address'].'&gt;</bdi>';
+            $from_html.=experiment__list_experimenters($email['admin_id'],false,true).' <bdi dir="ltr">&lt;'.email__h($email['from_address']).'&gt;</bdi>';
         } elseif ($email['message_type']=='note') {
             $from_html.=experiment__list_experimenters($email['admin_id'],false,true);
         } else {
             if ($email['from_name']) {
-                $from_html.=$email['from_name'].' <bdi dir="ltr">&lt;'.$email['from_address'].'&gt;</bdi>';
+                $from_html.=email__h($email['from_name']).' <bdi dir="ltr">&lt;'.email__h($email['from_address']).'&gt;</bdi>';
             } else {
-                $from_html.='<bdi dir="ltr">'.$email['from_address'].'</bdi>';
+                $from_html.='<bdi dir="ltr">'.email__h($email['from_address']).'</bdi>';
             }
         }
         if ($email['message_type']=='incoming' && $email['participant_id']) {
@@ -1709,6 +1709,11 @@ function email__add_internal_note($email) {
 
 
 // some text processing helpers
+/** Mail-derived text (stored as plain text that may still contain entities) for HTML output. */
+function email__h($text) {
+    return esc_html(html_entity_decode((string)$text,ENT_QUOTES | ENT_HTML5,'UTF-8'));
+}
+
 function email__strip_html($text) {
     $text=preg_replace('/<style[^<]+<\/style>/iu','',$text);
     $text=preg_replace('/<script[^<]+<\/script>/iu','',$text);

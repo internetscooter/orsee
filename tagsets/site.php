@@ -479,6 +479,11 @@ function crypto_rand_secure($min, $max) {
  * The stored captcha is always discarded, so each generated image allows exactly one attempt,
  * and a missing/empty session value (captcha image never loaded) never validates.
  */
+/** Escape a value for HTML text or a quoted attribute. */
+function esc_html($value) {
+    return htmlspecialchars((string)$value,ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8');
+}
+
 function captcha__check_and_clear($input) {
     $expected=(isset($_SESSION['captcha_string']) ? (string)$_SESSION['captcha_string'] : '');
     unset($_SESSION['captcha_string']);
