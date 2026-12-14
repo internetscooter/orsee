@@ -357,7 +357,7 @@ function cron__update_participants_history() {
 
     $restrict_date_clause="";
     if ($settings['restrict_noshow_warnings_to_date']=='y' && $settings['restrict_noshow_warnings_date']>0) {
-        $restrict_date_clause=" AND ".table('sessions').".session_start > ".$settings['restrict_noshow_warnings_date']." ";
+        $restrict_date_clause=" AND ".table('sessions').".session_start > ".(int)$settings['restrict_noshow_warnings_date']." ";
     }
 
     $query="SELECT ".table('participate_at').".participant_id,
@@ -497,8 +497,8 @@ function cron__check_for_participant_exclusion() {
         $status_query=participant_status__get_pquery_snippet("eligible_for_experiments");
         $query="SELECT * FROM ".table('participants')."
                 WHERE ".$status_query."
-                AND number_noshowup >= '".$settings['automatic_exclusion_noshows']."'";
-        $result=or_query($query);
+                AND number_noshowup >= :max_noshows";
+        $result=or_query($query,array(':max_noshows'=>(int)$settings['automatic_exclusion_noshows']));
 
         $excluded=0;
         $informed=0;
