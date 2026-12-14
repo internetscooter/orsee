@@ -7,7 +7,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['faq_id'])) {
-        $faq_id=$_REQUEST['faq_id'];
+        $faq_id=(int)$_REQUEST['faq_id'];
     } else {
         $faq_id="";
     }

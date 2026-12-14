@@ -11,7 +11,7 @@ if ($proceed) {
 
 if ($proceed) {
     if (isset($_REQUEST['type_id']) && $_REQUEST['type_id']) {
-        $type_id=$_REQUEST['type_id'];
+        $type_id=(int)$_REQUEST['type_id'];
     } else {
         $type_id="";
     }

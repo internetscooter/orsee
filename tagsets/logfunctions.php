@@ -79,18 +79,19 @@ function log__cron_job($action="unknown",$target="",$now="",$id="") {
 
 function log__link() {
     $post=$_REQUEST;
-    unset($post['SID']);
-    unset($post['PHPSESSID']);
+    // never carry session ids or the CSRF token into a URL
+    foreach (array_keys($post) as $key) {
+        if (in_array($key,array('SID','PHPSESSID','csrf_token'),true) || strpos($key,'ORSEE_SESSID_')===0) {
+            unset($post[$key]);
+        }
+    }
     $arg_list=func_get_args();
     foreach ($arg_list as $arg) {
-        $var=explode("=",$arg);
-        $post[$var[0]]=$var[1];
+        $var=explode("=",$arg,2);
+        $post[$var[0]]=(isset($var[1]) ? $var[1] : '');
     }
-    $link='<A HREF="'.thisdoc().'?';
-    foreach ($post as $key=>$value) {
-        $link.=$key.'='.urlencode($value).'&';
-    }
-    $link.='">';
+    // keys and values are both user-controlled: encode them properly and escape the whole href
+    $link='<A HREF="'.esc_html(thisdoc().'?'.http_build_query($post)).'">';
     return $link;
 }
 

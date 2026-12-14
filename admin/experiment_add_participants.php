@@ -8,7 +8,7 @@ include("header.php");
 
 if ($proceed) {
     if ($_REQUEST['experiment_id']) {
-        $experiment_id=$_REQUEST['experiment_id'];
+        $experiment_id=(int)$_REQUEST['experiment_id'];
     } else {
         redirect("admin/experiment_main.php");
     }

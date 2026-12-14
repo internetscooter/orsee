@@ -7,7 +7,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['session_id']) && $_REQUEST['session_id']) {
-        $session_id=$_REQUEST['session_id'];
+        $session_id=(int)$_REQUEST['session_id'];
     } else {
         $session_id="";
     }
@@ -21,7 +21,7 @@ if ($proceed) {
 
 if ($proceed) {
     if (isset($_REQUEST['experiment_id'])) {
-        $experiment_id=$_REQUEST['experiment_id'];
+        $experiment_id=(int)$_REQUEST['experiment_id'];
     } else {
         $experiment_id=$edit['experiment_id'];
     }
@@ -352,7 +352,7 @@ if ($proceed) {
     if ($session_id) {
         $experiment_id=$edit['experiment_id'];
     } else {
-        $experiment_id=$_REQUEST['experiment_id'];
+        $experiment_id=(int)$_REQUEST['experiment_id'];
     }
 
     $show_delete=false;

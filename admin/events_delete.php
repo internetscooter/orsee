@@ -7,7 +7,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['event_id']) && $_REQUEST['event_id']) {
-        $event_id=$_REQUEST['event_id'];
+        $event_id=(int)$_REQUEST['event_id'];
     } else {
         redirect("admin/");
     }

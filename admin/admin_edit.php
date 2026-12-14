@@ -7,7 +7,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['admin_id']) && $_REQUEST['admin_id']) {
-        $admin_id=$_REQUEST['admin_id'];
+        $admin_id=(int)$_REQUEST['admin_id'];
     } elseif (isset($_REQUEST['new']) && $_REQUEST['new']) {
         $admin_id="";
     } else {

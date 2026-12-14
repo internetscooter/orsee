@@ -7,7 +7,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['experiment_id']) && $_REQUEST['experiment_id']) {
-        $experiment_id=$_REQUEST['experiment_id'];
+        $experiment_id=(int)$_REQUEST['experiment_id'];
     } else {
         redirect("admin/experiment_main.php");
     }
@@ -15,7 +15,7 @@ if ($proceed) {
 
 if ($proceed) {
     if (isset($_REQUEST['session_id']) && $_REQUEST['session_id']) {
-        $session_id=$_REQUEST['session_id'];
+        $session_id=(int)$_REQUEST['session_id'];
     } else {
         $session_id='';
     }

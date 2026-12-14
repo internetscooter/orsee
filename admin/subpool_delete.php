@@ -7,7 +7,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['subpool_id'])) {
-        $subpool_id=$_REQUEST['subpool_id'];
+        $subpool_id=(int)$_REQUEST['subpool_id'];
     } else {
         $subpool_id="";
     }

@@ -7,7 +7,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['budget_id'])) {
-        $budget_id=$_REQUEST['budget_id'];
+        $budget_id=(int)$_REQUEST['budget_id'];
     } else {
         $budget_id="";
     }

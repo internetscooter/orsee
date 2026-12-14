@@ -7,7 +7,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['pstatus_id'])) {
-        $pstatus_id=$_REQUEST['pstatus_id'];
+        $pstatus_id=(int)$_REQUEST['pstatus_id'];
     } else {
         $pstatus_id="";
     }

@@ -6,7 +6,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['session_id']) && $_REQUEST['session_id']) {
-        $session_id=$_REQUEST['session_id'];
+        $session_id=(int)$_REQUEST['session_id'];
     } else {
         redirect("admin/");
     }

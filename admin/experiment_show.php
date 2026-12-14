@@ -9,7 +9,7 @@ if ($proceed) {
     if (!$_REQUEST['experiment_id']) {
         redirect("admin/");
     } else {
-        $experiment_id=$_REQUEST['experiment_id'];
+        $experiment_id=(int)$_REQUEST['experiment_id'];
     }
 }
 

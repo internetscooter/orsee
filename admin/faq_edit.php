@@ -2,7 +2,7 @@
 // part of orsee. see orsee.org
 ob_start();
 if (isset($_REQUEST['faq_id'])) {
-    $faq_id=$_REQUEST['faq_id'];
+    $faq_id=(int)$_REQUEST['faq_id'];
 } else {
     $faq_id="";
 }

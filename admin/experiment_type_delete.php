@@ -7,7 +7,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['exptype_id'])) {
-        $exptype_id=$_REQUEST['exptype_id'];
+        $exptype_id=(int)$_REQUEST['exptype_id'];
     } else {
         $exptype_id="";
     }

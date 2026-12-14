@@ -6,7 +6,7 @@ include("header.php");
 
 if ($proceed) {
     if (isset($_REQUEST['dl']) && $_REQUEST['dl']) {
-        $upload_id=$_REQUEST['dl'];
+        $upload_id=(int)$_REQUEST['dl'];
     } else {
         redirect("admin/");
     }
