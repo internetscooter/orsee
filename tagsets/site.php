@@ -126,10 +126,12 @@ function redirect($url) {
         $newurl=trim($settings__root_url."/".$url);
         header("Location: ".$newurl);
     }
+    // Persist the session BEFORE the Location header reaches the client, otherwise the
+    // browser can follow the redirect and read the old session (lost login, CSRF token, messages).
+    session_write_close();
     if (ob_get_level() != 0) {
         ob_end_flush();
     }
-    session_write_close();
     exit(1);
 }
 
