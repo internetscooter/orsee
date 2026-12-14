@@ -100,8 +100,9 @@ if ($proceed) {
 
 
             $exptypes=explode(",",$_REQUEST['experiment_show_type']);
-            $_REQUEST['experiment_type']=trim($exptypes[0]);
-            $_REQUEST['experiment_ext_type']=trim($exptypes[1]);
+            // stored and later used in queries: internal type is a slug, external type an id
+            $_REQUEST['experiment_type']=preg_replace('/[^a-z_-]/','',strtolower(trim($exptypes[0])));
+            $_REQUEST['experiment_ext_type']=(isset($exptypes[1]) ? (int)trim($exptypes[1]) : 0);
 
             $edit=$_REQUEST;
             $save_allowed_fields=array(

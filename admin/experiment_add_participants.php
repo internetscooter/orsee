@@ -177,8 +177,9 @@ if ($proceed) {
 
         $exptypes=load_external_experiment_types();
         $active_clause=participant_status__get_pquery_snippet("eligible_for_experiments");
-        $exptype_clause="subscriptions LIKE '%|".$experiment['experiment_ext_type']."|%'";
-        echo participants__count_participants($active_clause.' AND '.$exptype_clause);
+        $exptype_clause="subscriptions LIKE :experiment_ext_type";
+        echo participants__count_participants($active_clause.' AND '.$exptype_clause,
+                array(':experiment_ext_type'=>'%|'.$experiment['experiment_ext_type'].'|%'));
         echo ' '.lang('xxx_part_in_db_for_xxx_exp').' ';
         if (!isset($exptypes[$experiment['experiment_ext_type']]['exptype_name'])) {
             $exptypes[$experiment['experiment_ext_type']]['exptype_name']='type undefined';
