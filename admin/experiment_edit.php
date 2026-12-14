@@ -7,6 +7,13 @@ $js_modules=array('flatpickr');
 include("header.php");
 
 if ($proceed) {
+    if (isset($_REQUEST['addit']) && $_REQUEST['addit'] && isset($_REQUEST['experiment_id'])) {
+        orsee_db_lock_ids('experiments');
+        $tmp=orsee_db_load_array("experiments",(int)$_REQUEST['experiment_id'],"experiment_id");
+        if (isset($tmp['experiment_id'])) {   // id of a new form already used: never overwrite
+            $_REQUEST['experiment_id']=orsee_db_new_id('experiments','experiment_id');
+        }
+    }
     if (isset($_REQUEST['experiment_id']) && $_REQUEST['experiment_id']) {
         $allow=check_allow('experiment_edit','experiment_show.php?experiment_id='.$_REQUEST['experiment_id']);
         if ($proceed) {
@@ -170,7 +177,8 @@ if ($proceed) {
     show_message();
 
     if (!isset($edit['experiment_id']) || !$edit['experiment_id']) {
-        $edit['experiment_id']=time();
+        $edit['experiment_id']=orsee_db_new_id('experiments','experiment_id');
+        $new_experiment_form=true;
     }
 
     if (!isset($_REQUEST['experiment_id']) || !$_REQUEST['experiment_id']) {
@@ -197,7 +205,7 @@ if ($proceed) {
 
     echo '<form action="experiment_edit.php" method="POST" class="orsee-experiment-edit-form">
             '.csrf__field().'
-            <input type="hidden" name="experiment_id" value="'.esc_html($edit['experiment_id']).'">
+            <input type="hidden" name="experiment_id" value="'.esc_html($edit['experiment_id']).'">'.(isset($new_experiment_form) ? '<input type="hidden" name="addit" value="true">' : '').'
             <div class="orsee-panel">
                 <div class="orsee-form-shell">';
 

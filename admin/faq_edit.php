@@ -71,7 +71,7 @@ if ($proceed) {
                 $faq['evaluation']=0;
             }
             if (!$faq_id) {
-                $new_faq_id=time();
+                $new_faq_id=orsee_db_new_id('faqs','faq_id');
                 $faq['faq_id']=$new_faq_id;
 
                 $done=orsee_db_save_array($faq,"faqs",$faq['faq_id'],"faq_id");

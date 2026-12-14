@@ -96,7 +96,7 @@ if ($proceed) {
             }
 
             if (!$admin_id) {
-                $admin_id=time();
+                $admin_id=orsee_db_new_id('admin','admin_id');
             }
             foreach (array('fname','lname') as $k) {
                 $_REQUEST[$k]=trim($_REQUEST[$k]);

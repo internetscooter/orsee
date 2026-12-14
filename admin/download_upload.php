@@ -75,7 +75,7 @@ if ($proceed) {
             if ($continue) {
                 $upload=array();
 
-                $upload['upload_id']=time();
+                $upload['upload_id']=orsee_db_new_id('uploads','upload_id');
                 $upload['experiment_id']=$experiment_id;
                 $upload['session_id']=$_REQUEST['session_id'];
                 $upload['upload_type']=$_REQUEST['upload_type'];

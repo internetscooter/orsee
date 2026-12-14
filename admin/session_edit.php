@@ -6,6 +6,13 @@ $js_modules=array('flatpickr');
 include("header.php");
 
 if ($proceed) {
+    if (isset($_REQUEST['addit']) && $_REQUEST['addit'] && isset($_REQUEST['session_id'])) {
+        orsee_db_lock_ids('sessions');
+        $tmp=orsee_db_load_array("sessions",(int)$_REQUEST['session_id'],"session_id");
+        if (isset($tmp['session_id'])) {   // id of a new form already used: never overwrite
+            $_REQUEST['session_id']=orsee_db_new_id('sessions','session_id');
+        }
+    }
     if (isset($_REQUEST['session_id']) && $_REQUEST['session_id']) {
         $session_id=(int)$_REQUEST['session_id'];
     } else {
@@ -20,10 +27,15 @@ if ($proceed) {
 }
 
 if ($proceed) {
-    if (isset($_REQUEST['experiment_id'])) {
+    if (isset($edit['session_id'])) {
+        // existing session: rights are checked for, and changes saved to, its own experiment
+        // (the request's experiment_id could otherwise point elsewhere and bypass the check)
+        $experiment_id=(int)$edit['experiment_id'];
+        $_REQUEST['experiment_id']=$experiment_id;
+    } elseif (isset($_REQUEST['experiment_id'])) {
         $experiment_id=(int)$_REQUEST['experiment_id'];
     } else {
-        $experiment_id=$edit['experiment_id'];
+        $experiment_id=0;
     }
     $experiment=orsee_db_load_array("experiments",$experiment_id,"experiment_id");
     if (!isset($experiment['experiment_id'])) {
@@ -147,12 +159,12 @@ if ($proceed) {
             }
             $_REQUEST['session_start']=ortime__array_to_sesstime($_REQUEST,'session_start_');
             $edit=$_REQUEST;
-            $edit['session_id']=time();
+            $edit['session_id']=orsee_db_new_id('sessions','session_id');
             $edit['session_status']='planned';
             $session_time=0;
         } else {
             $edit['experiment_id']=$_REQUEST['experiment_id'];
-            $edit['session_id']=time();
+            $edit['session_id']=orsee_db_new_id('sessions','session_id');
 
             $edit['laboratory_id']="";
             $edit['session_remarks']="";

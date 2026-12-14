@@ -7,8 +7,15 @@ $js_modules=array('flatpickr');
 include("header.php");
 
 if ($proceed) {
+    if (isset($_REQUEST['addit']) && $_REQUEST['addit'] && isset($_REQUEST['event_id'])) {
+        orsee_db_lock_ids('events');
+        $tmp=orsee_db_load_array("events",(int)$_REQUEST['event_id'],"event_id");
+        if (isset($tmp['event_id'])) {   // id of a new form already used: never overwrite
+            $_REQUEST['event_id']=orsee_db_new_id('events','event_id');
+        }
+    }
     if (isset($_REQUEST['event_id']) && $_REQUEST['event_id']) {
-        $event_id=$_REQUEST['event_id'];
+        $event_id=(int)$_REQUEST['event_id'];
     } else {
         $event_id="";
     }
@@ -88,9 +95,9 @@ if ($proceed) {
             $_REQUEST['event_start']=ortime__array_to_sesstime($_REQUEST,'event_start_');
             $_REQUEST['event_stop']=ortime__array_to_sesstime($_REQUEST,'event_stop_');
             $edit=$_REQUEST;
-            $edit['event_id']=time();
+            $edit['event_id']=orsee_db_new_id('events','event_id');
         } else {
-            $edit['event_id']=time();
+            $edit['event_id']=orsee_db_new_id('events','event_id');
 
             $today=time();
             $default_start=mktime(

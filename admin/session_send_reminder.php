@@ -37,6 +37,12 @@ if ($proceed) {
 }
 
 if ($proceed) {
+    if (!check_allow('experiment_restriction_override')) {
+        check_experiment_allowed($session['experiment_id'],"admin/experiment_show.php?experiment_id=".$session['experiment_id']);
+    }
+}
+
+if ($proceed) {
     if ($reallysend) {
         if (!csrf__validate_request_message()) {
             redirect('admin/session_send_reminder.php?session_id='.$session_id);

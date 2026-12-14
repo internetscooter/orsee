@@ -80,7 +80,7 @@ if ($proceed) {
         }
 
         if ($continue) {
-            $bulk_id=time();
+            $bulk_id=orsee_db_new_id('bulk_mail_texts','bulk_id');
             $pars=array();
             foreach ($inv_langs as $inv_lang) {
                 $pars[]=array(':bulk_id'=>$bulk_id,

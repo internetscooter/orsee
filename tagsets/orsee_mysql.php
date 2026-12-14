@@ -77,6 +77,35 @@ function id_array_to_par_array($id_array,$parname='id') {
     return array('pars'=>$pars,'keys'=>$keys);
 }
 
+/**
+ * New record id: the first unused value of $keyname at or after time().
+ * ORSEE uses time() as id for many tables; orsee_db_save_array() then UPDATEs an existing
+ * row with the same id, so two records created in the same second overwrote each other.
+ */
+function orsee_db_lock_ids($table) {
+    // serialise id allocation + insert per table: a MySQL named lock, released automatically
+    // when this request's DB connection closes (i.e. after the record has been saved)
+    static $held=array();
+    if (!isset($held[$table])) {
+        orsee_query("SELECT GET_LOCK(:name,10) AS got",array(':name'=>'orsee_ids_'.table($table)));
+        $held[$table]=true;
+    }
+}
+
+function orsee_db_new_id($table,$keyname) {
+    orsee_db_lock_ids($table);
+    $id=time();
+    $query="SELECT 1 FROM ".table($table)." WHERE ".$keyname."=:id LIMIT 1";
+    for ($i=0; $i<10000; $i++) {
+        $line=orsee_query($query,array(':id'=>$id));
+        if (!$line) {
+            return $id;
+        }
+        $id++;
+    }
+    return $id;
+}
+
 // general query wrapper and query timer
 function or_query($query,$pars=array()) {
     global $db;

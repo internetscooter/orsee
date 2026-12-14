@@ -427,6 +427,16 @@ if ($proceed) {
                         }
                     }
 
+                    // target sessions must belong to this experiment (0 = remove from session)
+                    foreach (array_keys($new_session) as $msession) {
+                        if ((int)$msession!==0) {
+                            $tsession=orsee_db_load_array("sessions",(int)$msession,"session_id");
+                            if (!isset($tsession['experiment_id']) || (int)$tsession['experiment_id']!==(int)$experiment_id) {
+                                unset($new_session[$msession]);
+                            }
+                        }
+                    }
+
                     $pars=array();
                     $allmids=array();
                     foreach ($new_session as $msession => $mparts) {
