@@ -4048,6 +4048,8 @@ function participant__check_login($email,$password) {
     }
 
     if ($continue) {
+        // new session id on privilege change: prevents session fixation
+        session_regenerate_id(true);
         $_SESSION['pauthdata']['user_logged_in']=true;
         $_SESSION['pauthdata']['participant_id']=$participant['participant_id'];
         $done=participant__track_successful_login($participant);
