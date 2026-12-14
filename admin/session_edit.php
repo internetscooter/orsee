@@ -210,7 +210,7 @@ if ($proceed) {
 
     echo '          <div class="field">
                         <div class="control">
-                            <div class="orsee-dense-id"><span class="orsee-dense-id-tag">'.lang('id').': '.$edit['session_id'].'</span></div>
+                            <div class="orsee-dense-id"><span class="orsee-dense-id-tag">'.lang('id').': '.esc_html($edit['session_id']).'</span></div>
                         </div>
                     </div>';
 
