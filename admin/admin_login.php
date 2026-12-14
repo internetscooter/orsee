@@ -25,17 +25,9 @@ if ($proceed) {
             $expadmindata['admin_id']=$_SESSION['expadmindata']['admin_id'];
             log__admin("login");
             if (isset($_REQUEST['requested_url']) && $_REQUEST['requested_url']) {
-                $requested_host = parse_url(urldecode($_REQUEST['requested_url']), PHP_URL_HOST);
-                $server_host = $_SERVER['HTTP_HOST'];
-
-                if (
-                    (!preg_match("/^(http:\/\/|https:\/\/)/i",urldecode($_REQUEST['requested_url']))) ||
-                    $requested_host == $server_host
-                ) {
-                    redirect(urldecode($_REQUEST['requested_url']));
-                } else {
-                    redirect("admin/index.php");
-                }
+                // only pages of this installation's admin area (no open redirect)
+                $target=site__local_redirect_target(urldecode($_REQUEST['requested_url']),'admin/');
+                redirect($target!==false ? $target : "admin/index.php");
             } else {
                 redirect("admin/index.php");
             }
@@ -43,7 +35,7 @@ if ($proceed) {
             message(lang('error_password_or_username'),'error');
             $add="";
             if (isset($_REQUEST['requested_url']) && $_REQUEST['requested_url']) {
-                $add="?requested_url=".$_REQUEST['requested_url'];
+                $add="?requested_url=".urlencode($_REQUEST['requested_url']);
             }
             redirect("admin/admin_login.php".$add);
         }

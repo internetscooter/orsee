@@ -135,6 +135,26 @@ function redirect($url) {
     exit(1);
 }
 
+/**
+ * Return a site-relative path (e.g. 'admin/experiment_show.php?experiment_id=3') if $url points inside
+ * this ORSEE installation and to the given area ('admin/' or 'public/'), otherwise false.
+ * Used for post-login 'requested_url' redirects (prevents open redirects).
+ */
+function site__local_redirect_target($url,$area) {
+    global $settings__root_url;
+    $url=trim((string)$url);
+    $root=rtrim((string)$settings__root_url,'/').'/';
+    if ($root!=='/' && stripos($url,$root)===0) {
+        $url=substr($url,strlen($root));
+    }
+    if ($url==='' || preg_match('/[\x00-\x1f\x7f\\\\]/',$url) || preg_match('#^[a-z][a-z0-9+.-]*:#i',$url) || $url[0]==='/'
+        || strpos($url,'..')!==false || strpos($url,$area)!==0
+        || !preg_match('#^'.preg_quote($area,'#').'[a-z0-9_]+\.php(\?[^\s"\'<>]*)?$#i',$url)) {
+        return false;
+    }
+    return $url;
+}
+
 function thisdoc() {
     if (isset($_SERVER['SCRIPT_NAME'])) {
         return basename($_SERVER['SCRIPT_NAME']);

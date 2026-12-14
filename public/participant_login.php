@@ -25,9 +25,9 @@ if ($proceed) {
         $logged_in=participant__check_login($_REQUEST['email'],$_REQUEST['password']);
         if ($logged_in) {
             if (isset($_SESSION['requested_url']) && $_SESSION['requested_url']) {
-                $url=$_SESSION['requested_url'];
+                $url=site__local_redirect_target(html_entity_decode(str_replace(' &#x2F;','/',$_SESSION['requested_url']),ENT_QUOTES,'UTF-8'),'public/');   // undo strip_tags_array() encoding
                 unset($_SESSION['requested_url']);
-                redirect($url);
+                redirect($url!==false ? $url : "public/participant_show.php");   // only own public pages
             } else {
                 redirect("public/participant_show.php");
             }
