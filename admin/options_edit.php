@@ -52,8 +52,31 @@ if ($proceed) {
 
 if ($proceed) {
     if (check_allow('settings_edit') && isset($_REQUEST['change']) && $_REQUEST['change']) {
-        $newoptions=$_REQUEST['options'];
+        $newoptions=(isset($_REQUEST['options']) && is_array($_REQUEST['options'])) ? $_REQUEST['options'] : array();
         $now=time();
+
+        // only options shown on this page may be saved (others, e.g. email_sendmail_path, are not editable here)
+        $editable=array();
+        foreach ($opts as $o) {
+            if (isset($o['option_name'])) {
+                $editable[$o['option_name']]=true;
+            }
+        }
+        foreach (array_keys($newoptions) as $oname) {
+            if (!isset($editable[$oname])) {
+                unset($newoptions[$oname]);
+            }
+        }
+        // addresses used as mail sender / envelope: must be plain e-mail addresses
+        foreach (array('support_mail','bcc_all_outgoing_emails__address') as $oname) {
+            if (isset($newoptions[$oname]) && trim((string)$newoptions[$oname])!=='') {
+                $newoptions[$oname]=trim((string)$newoptions[$oname]);
+                if (!experimentmail__shell_safe_address($newoptions[$oname])) {
+                    message(lang('email_address_not_ok').' ('.esc_html($oname).': '.esc_html($newoptions[$oname]).')','error');
+                    unset($newoptions[$oname]);
+                }
+            }
+        }
 
         // add and process option values which may be differently submitted
         foreach ($opts as $o) {

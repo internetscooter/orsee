@@ -754,6 +754,14 @@ namespace {
         }
     }
 
+    /** True if $address may be handed to the sendmail binary: a plain address, no spaces or shell/option characters. */
+    function experimentmail__shell_safe_address($address) {
+        $address=(string)$address;
+        return filter_var($address,FILTER_VALIDATE_EMAIL)!==false
+            && preg_match('/^[A-Za-z0-9._%+=-]+@[A-Za-z0-9.-]+$/',$address)
+            && $address[0]!=='-';
+    }
+
     function experimentmail__send($recipient,$subject,$message,$headers,$env_sender="") {
         global $settings;
         experimentmail__phpmailer_debug_log("experimentmail__send transport=".(experimentmail__use_phpmailer() ? "phpmailer" : "legacy"));
@@ -767,13 +775,18 @@ namespace {
         if (!$env_sender) {
             $env_sender=$settings['support_mail'];
         }
+        // the envelope sender goes onto the sendmail command line: only accept a plain address
+        // (a value like 'a@b.c;cmd' or 'a@b.c -X/path' would run commands / inject sendmail options)
+        if (!experimentmail__shell_safe_address($env_sender)) {
+            error_log('ORSEE: support_mail/envelope sender is not a plain e-mail address; sending without -f');
+            $env_sender='';
+        }
         if ($settings['email_sendmail_type']=="indirect") {
-            if ($settings['email_sendmail_path']) {
+            $sendmail_path="/usr/sbin/sendmail";
+            if (isset($settings['email_sendmail_path']) && preg_match('#^/[A-Za-z0-9._/-]+$#',(string)$settings['email_sendmail_path'])) {
                 $sendmail_path=$settings['email_sendmail_path'];
-            } else {
-                $sendmail_path="/usr/sbin/sendmail";
             }
-            $sendmail = $sendmail_path." -t -i -f $env_sender";
+            $sendmail = escapeshellcmd($sendmail_path)." -t -i".($env_sender ? " -f ".escapeshellarg($env_sender) : "");
             $fd = popen($sendmail, "w");
             fputs($fd, "To: $recipient\r\n");
             fputs($fd, $headers);
@@ -783,8 +796,12 @@ namespace {
             pclose($fd);
             $done=true;
         } else {
-            $headers="Return-Path: ".$settings['support_mail']."\r\n".$headers;
-            $done=mail($recipient,$subject,$message,$headers,'-f '.$env_sender);
+            if ($env_sender) {
+                $headers="Return-Path: ".$env_sender."\r\n".$headers;
+                $done=mail($recipient,$subject,$message,$headers,'-f'.$env_sender);
+            } else {
+                $done=mail($recipient,$subject,$message,$headers);
+            }
         }
         return $done;
     }
