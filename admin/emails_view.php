@@ -41,6 +41,11 @@ if ($proceed) {
     if (!isset($email['message_id'])) {
         redirect('admin/emails_main.php');
     }
+    // the per-action rights were checked, but not whether this admin may read the message at all
+    if (!email__is_allowed($email,array(),'read')) {
+        message(lang('error_not_authorized_to_access_this_function'),'error');
+        redirect('admin/emails_main.php');
+    }
 }
 
 if ($proceed) {

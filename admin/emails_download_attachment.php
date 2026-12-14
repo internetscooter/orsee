@@ -2,7 +2,12 @@
 // part of orsee. see orsee.org
 ob_start();
 include("nonoutputheader.php");
-$proceed=true;
+
+if ($proceed) {
+    if ($settings['enable_email_module']!='y') {
+        redirect('admin/index.php');
+    }
+}
 
 if ($proceed) {
     if (isset($_REQUEST['message_id']) && $_REQUEST['message_id']) {
@@ -26,6 +31,11 @@ if ($proceed) {
 if ($proceed) {
     $email=orsee_db_load_array("emails",$message_id,"message_id");
     if (!isset($email['message_id'])) {
+        redirect('admin/emails_main.php');
+    }
+    // the per-action rights were checked, but not whether this admin may read the message at all
+    if (!email__is_allowed($email,array(),'read')) {
+        message(lang('error_not_authorized_to_access_this_function'),'error');
         redirect('admin/emails_main.php');
     }
 }
