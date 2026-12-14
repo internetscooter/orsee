@@ -32,7 +32,7 @@ if ($proceed) {
         $_SESSION['reset_email_address']=$reset_email_value;
         // captcha
         if ($continue) {
-            if ($_REQUEST['captcha']!=$_SESSION['captcha_string']) {
+            if (!captcha__check_and_clear($_REQUEST['captcha'] ?? null)) {
                 $continue=false;
                 message(lang('error_wrong_captcha'),'error');
                 redirect("public/participant_reset_pw.php");
@@ -169,7 +169,7 @@ if ($proceed) {
         $continue=true;
         // captcha
         if ($continue) {
-            if ($_REQUEST['captcha']!=$_SESSION['captcha_string']) {
+            if (!captcha__check_and_clear($_REQUEST['captcha'] ?? null)) {
                 $continue=false;
                 message(lang('error_wrong_captcha'),'error');
                 redirect("public/participant_reset_pw.php");

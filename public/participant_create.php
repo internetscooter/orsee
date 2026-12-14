@@ -87,7 +87,7 @@ if ($proceed) {
         }
 
         if ($continue) {
-            if (!isset($_REQUEST['captcha']) || !isset($_SESSION['captcha_string']) || $_REQUEST['captcha']!=$_SESSION['captcha_string']) {
+            if (!captcha__check_and_clear($_REQUEST['captcha'] ?? null)) {
                 if (!isset($_REQUEST['subscriptions']) || !is_array($_REQUEST['subscriptions'])) {
                     $_REQUEST['subscriptions']=array();
                 }
