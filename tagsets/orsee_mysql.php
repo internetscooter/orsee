@@ -51,7 +51,9 @@ function site__database_config() {
         $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
         $db->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
     } catch (PDOException $e) {
-        die('Connection failed: ' . $e->getMessage());
+        error_log('ORSEE database connection failed: '.$e->getMessage());
+        http_response_code(503);
+        die('Database connection failed. Details are in the server log.');
     }
 }
 
@@ -212,7 +214,8 @@ function pdo_transaction($queries) { // works only with innoDB. Should we move t
     } catch (PDOException $e) {
         //Something went wrong, rollback!
         $db->rollBack();
-        die('<pre>Could not complete transaction: ' . $e->getMessage());
+        error_log('ORSEE transaction failed: '.$e->getMessage());
+        die('Could not complete transaction. Details are in the server log.');
     }
 }
 
