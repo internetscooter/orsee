@@ -5104,7 +5104,13 @@ function participant__load_all_pform_fields($tlang='') {
         $pform_columns=array();
         foreach ($formfields as $f) {
             if ($f['search_result_sort_order']) {
-                $f['sort_order']=$f['search_result_sort_order'];
+                // goes verbatim into ORDER BY: only a list of column names with optional ASC/DESC
+                $col='[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)?(\\s+(asc|desc))?';
+                if (preg_match('/^\\s*'.$col.'(\\s*,\\s*'.$col.')*\\s*$/i',(string)$f['search_result_sort_order'])) {
+                    $f['sort_order']=$f['search_result_sort_order'];
+                } else {
+                    $f['sort_order']=$f['mysql_column_name'];
+                }
             } else {
                 $f['sort_order']=$f['mysql_column_name'];
             }
